@@ -12,25 +12,26 @@ function updatePractice() {
   ui('practice-sentence').replaceChildren(...sentences.map((s,i)=>new Option(`${i+1}. ${s.text}`,String(i))));
   ui('practice-sentence').value=sentenceIndex;ui('practice-reference').textContent=sentences[sentenceIndex]?.text||'';
 }
-function navigateSentence(direction) {
+function navigateSentence(direction, autoplay=true) {
   stopAssessment();
   const sentences=sentenceRanges(state.paragraphs[state.current]);
   const activeWord=wordsOf(state.paragraphs[state.current])[state.activeWord];
-  if(activeWord && state.playing){const i=sentences.findLastIndex(s=>s.offset<=activeWord.offset);if(i>=0)sentenceIndex=i;}
+  if(autoplay && activeWord && state.playing){const i=sentences.findLastIndex(s=>s.offset<=activeWord.offset);if(i>=0)sentenceIndex=i;}
+  if(!autoplay){closeSpeech();clearHighlight();clearAssessment();ui('word-feedback').replaceChildren();}
   const target=sentenceIndex+direction;
   if(target<0){if(state.current===0)return;jumpTo(state.current-1,false);sentenceIndex=sentenceRanges(state.paragraphs[state.current]).length-1;}
   else if(target>=sentences.length){if(state.current===state.paragraphs.length-1)return;jumpTo(state.current+1,false);sentenceIndex=0;}
   else sentenceIndex=target;
-  updatePractice();listenSentence();
+  updatePractice();if(autoplay)listenSentence();
 }
 function listenSentence() {
   const sentence=sentenceRanges(state.paragraphs[state.current])[sentenceIndex];if(!sentence)return;
   const index=wordsOf(state.paragraphs[state.current]).findIndex(w=>w.offset>=sentence.offset);
   if(index>=0){playFromWord(state.current,index);const end=sentenceRanges(state.paragraphs[state.current])[sentenceIndex+1]?.offset;state.practiceEndWord=end===undefined?null:wordsOf(state.paragraphs[state.current]).findIndex(w=>w.offset>=end);}
 }
-ui('practice-sentence').onchange=e=>{stopAssessment();sentenceIndex=Number(e.target.value);updatePractice();clearAssessment();ui('word-feedback').replaceChildren();};
+ui('practice-sentence').onchange=e=>{stopAssessment();closeSpeech();clearHighlight();sentenceIndex=Number(e.target.value);updatePractice();clearAssessment();ui('word-feedback').replaceChildren();};
 ui('listen-sentence').onclick=listenSentence;
-ui('previous-sentence').onclick=()=>navigateSentence(-1);ui('next-sentence').onclick=()=>navigateSentence(1);
+ui('previous-sentence').onclick=()=>navigateSentence(-1,false);ui('next-sentence').onclick=()=>navigateSentence(1,false);
 ui('open-settings').onclick=()=>ui('settings-dialog').showModal();ui('open-library').onclick=()=>ui('library-dialog').showModal();
 for(const button of document.querySelectorAll('[data-close]'))button.onclick=()=>ui(button.dataset.close).close();
 for(const dialog of document.querySelectorAll('dialog'))dialog.addEventListener('click',event=>{if(event.target===dialog){const rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dialog.close();}});
