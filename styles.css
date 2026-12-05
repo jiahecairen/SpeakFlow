@@ -21,6 +21,7 @@ dialog::backdrop {background:#080e23bd;backdrop-filter:blur(4px);}
 .listening-options {margin:20px 0;}.listening-options .toolbar {margin-top:0;}.queue-items {padding-left:22px;}.queue-items li {margin:12px 0;display:flex;gap:8px;flex-wrap:wrap;}.queue-title {flex:1;min-width:160px;text-align:left;overflow-wrap:anywhere;}
 .paragraph-translation {display:block;width:100%;margin:12px 0 0;text-align:left;border:0;border-left:2px solid #77e7c2;border-radius:4px;padding:8px 14px;background:#102840;color:#ccdbeb;line-height:1.75;font-family:system-ui,sans-serif;font-size:1rem;font-weight:400;}
 .translation-text {display:block;white-space:pre-line;}.translation-label {font-size:.875rem;display:block;color:#77e7c2;margin-bottom:4px;}.translation-blurred .translation-text {filter:blur(6px);user-select:none;}.paragraph-translation:focus-visible {outline:2px solid #77e7c2;}
+.vocab-shell {max-width:900px;}.vocab-stats {display:flex;gap:24px;flex-wrap:wrap;color:#aab8dd;}.vocab-stats strong {display:block;color:#77e7c2;font-size:1.6rem;}.vocab-card {margin-top:24px;padding:clamp(22px,5vw,44px);border:1px solid #405687;border-radius:22px;background:#162246;text-align:center;}.vocab-card h2 {font-size:clamp(2rem,7vw,3.8rem);margin:28px 0;overflow-wrap:anywhere;}.vocab-card progress {width:100%;accent-color:#77e7c2;}.vocab-card blockquote {margin:20px 0;padding:16px;border-left:3px solid #77e7c2;background:#102840;text-align:left;line-height:1.7;}.vocab-card #vocab-meaning {font-size:1.3rem;line-height:1.7;}.vocab-grades {display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}.vocab-grades span {display:block;font-size:.85rem;font-weight:400;margin-top:8px;}.button-link {display:inline-flex;align-items:center;padding:10px 14px;border:1px solid #405687;border-radius:10px;color:#b9ffe5;text-decoration:none;}.mode-nav {flex-wrap:wrap;}@media(max-width:500px){.vocab-grades {grid-template-columns:1fr;}.vocab-stats {gap:18px;}}
 .library { margin-top: 20px; }
 .library-edit { display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap: 14px; margin-top: 16px; }
 .library .section-heading select { max-width: 180px; }
@@ -35,7 +36,7 @@ button, select, input:not([type=range]) { min-height: 44px; font-size: 1rem; }
   .settings,.assessment { padding:16px; }
   .app-shell { padding-bottom: max(40px,env(safe-area-inset-bottom)); }
 }
-body { margin: 0; min-width: 320px; background: radial-gradient(circle at 12% 0%, #253b71 0, transparent 30rem), #101935; }
+body { margin: 0; min-width: 0; background: radial-gradient(circle at 12% 0%, #253b71 0, transparent 30rem), #101935; }
 .app-shell { width: min(1040px, calc(100% - 32px)); margin: 0 auto; padding: 48px 0 72px; }
 header { max-width: 720px; margin-bottom: 28px; }
 .eyebrow { margin: 0 0 8px; color: #77e7c2; font-size: .78rem; font-weight: 750; letter-spacing: .14em; }
