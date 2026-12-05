@@ -19,10 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - run: |
-          mkdir _site
-          cp index.html read.html app.js playback.js listening.js queue.js sentences.js read.js bilingual.js assessment.js word-tools.js library.js styles.css lecture.txt library.json _site/
-          cp -r texts _site/
+      - run: node scripts/build-site.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
