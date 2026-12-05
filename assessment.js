@@ -1,17 +1,17 @@
 let capture=null, endWordTimer=null;
 function assessmentPhase(phase,count=0,total=1){
   reading.assessing=phase==='evaluating';
-  if(typeof onAssessmentPhase==='function')onAssessmentPhase(phase);
   const active=['opening','recording','evaluating'].includes(phase),progress=rui('assessment-progress');
   rui('assessment-activity').hidden=phase==='idle';
   progress.max=Math.max(1,total);
   if(phase==='opening'||phase==='evaluating')progress.removeAttribute('value');else progress.value=phase==='complete'?progress.max:count;
   rui('assessment-stage').textContent=({idle:'',opening:'正在打开麦克风和连接 Azure…',recording:`正在录音 · 已识别 ${Math.min(count,total)} / ${total} 个词`,evaluating:'录音已结束，Azure 正在生成评分…',complete:'评分已完成',error:'本次处理已结束'})[phase];
-  rui('read-finish').disabled=phase!=='recording';
+  if(rui('read-finish'))rui('read-finish').disabled=phase!=='recording';
   rui('read-cancel').hidden=!active;
   rui('read-example').disabled=active;
   rui('read-record').disabled=phase==='opening'||phase==='evaluating';
   rui('read-record').textContent=phase==='recording'?'结束并评分':'开始跟读评分';
+  if(typeof onAssessmentPhase==='function')onAssessmentPhase(phase);
 }
 function disposeCapture(){
   clearTimeout(endWordTimer);endWordTimer=null;
@@ -92,5 +92,5 @@ async function beginAssessment(){
   finally{if(token===reading.token)reading.opening=false;}
 }
 rui('read-record').onclick=beginAssessment;
-rui('read-finish').onclick=finishAssessment;
+if(rui('read-finish'))rui('read-finish').onclick=finishAssessment;
 rui('read-cancel').onclick=()=>{halt();message('已取消本次录音或评分。');};
