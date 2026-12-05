@@ -1,0 +1,82 @@
+Java OOP Lecture — Listening Practice Edition
+Topic: Exceptions, checked and unchecked exceptions, and custom exceptions
+
+Today we are looking at exceptions. You have probably seen plenty of them already while running your code: perhaps you left out a semicolon, made a typo, or referred to a variable that was not found.
+
+The focus today is how exceptions can make our code more robust. We will look at two main categories: checked exceptions and unchecked exceptions.
+
+First, imagine we create a song called “Silent” with a duration of minus fifty seconds. The program can compile and run, and it may display that negative duration. But no song should have a negative duration. That is invalid data, so we need to validate it and deal with it.
+
+Remember the bank-account example from earlier? We prevented negative values from being added to an account. It is the same general idea here: strengthen the code so that unexpected or invalid input is handled properly.
+
+Here is another example. We have a music library containing playlists. Suppose we look for a playlist called “Workout”, but it does not exist. If we try to use that missing playlist without first checking it, we get a null pointer exception. There is nothing there to work with.
+
+Yesterday we looked at try and catch. The basic idea is that we try to do something, and if an exception happens, we catch it. Yesterday, we used a concurrent modification exception with an iterator. Today, we will also catch common Java exceptions and create exceptions of our own.
+
+Imagine a playlist called “Chill Vibes”. If we ask for song number ninety-nine, that should not work. There is no item at that position, so we get an index-out-of-bounds exception.
+
+You have probably seen index-out-of-bounds errors while working with arrays. The program is being asked for something that does not exist. Without exception handling, the program stops. With try and catch, we can deal with the problem and allow the rest of the program to continue.
+
+The important thing is this: perhaps someone entered ninety-nine, but index ninety-nine may not exist. If it does not exist, catch the exception and do something useful with it. Do not just ignore it.
+
+Normally, we would use a logger. For now, we are using printed messages. A message can tell us what went wrong, but the important thing is that the program carries on instead of terminating.
+
+Question: Could we put a check inside the method itself, so that it stops an invalid song access?
+
+Answer: Yes, absolutely. That is a good way of doing it. The idea of catching an exception in the method is similar to the bank-account example. We are making the code more flexible and more robust when somebody provides input we are not expecting.
+
+For the next example, imagine that a duration has been entered as text, with a colon in it. We want Java to turn the text into a number. However, Java cannot turn a value like “three forty-five, colon forty-five” into an integer. It fails and throws a number format exception.
+
+So we now have more than one possible exception. One problem is that the text may not be a valid number. Another problem is that it may be a valid number but still not be a valid position in the playlist.
+
+We can put that behaviour into a helper method. The method receives a playlist and some text representing an index. It tries to convert the text to a number, and then tries to find the song at that position. If either stage fails, it catches the appropriate exception and reports the problem.
+
+For example, position two may return a song such as “Take Five”. If we use letters instead of a number, Java cannot convert the input. If we use a number that is outside the playlist, the index does not exist. In either case, the program can catch the problem rather than stop completely.
+
+Question: Does it stop at the first catch? For example, what if the text is not a number and the position also does not exist?
+
+Answer: It stops at the first exception that is actually thrown. If the text cannot be converted to a number, the program never reaches the stage where it looks for a song at that position. The order of your code matters.
+
+Next, there is the idea of a general catch-all. So far we have caught specific exceptions, such as index-out-of-bounds exceptions, number format exceptions, and concurrent modification exceptions. Sometimes you do not know exactly what can go wrong, so you may use a more general exception handler.
+
+However, a general exception handler is usually not the best choice if you know the possible problems. It gives you less useful information when you look back at your program. If you know that the likely issues are an invalid number and an invalid index, it is better to handle those specific exceptions. A clear, customised message makes it easier to find the problem later.
+
+There are many other kinds of exceptions. As you run your programs, watch out for them and notice what they mean. These are only a few examples.
+
+Now, the built-in Java exceptions are not always enough for a program that we have designed ourselves. We have classes for songs, playlists, and a music app, so we may want our own exception for an invalid song.
+
+An invalid-song exception is an unchecked exception. We can use it when a song has invalid data. For example, a song needs a title, and it needs a duration greater than zero. If the title is missing or blank, we throw an invalid-song exception with a message such as, “A song needs a title.” If the duration is zero or negative, we throw an exception saying that the duration must be greater than zero seconds.
+
+Suppose we try to create a song with no title and a negative duration. There are two problems, but the title validation happens first. Once that exception is thrown, the constructor stops, so it does not reach the duration check.
+
+If we catch the invalid-song exception where we create the song, the rest of the program can continue. If we then give the song a valid title but leave the duration negative, the duration error appears instead. Finally, if the title is valid and the duration is positive, the song is created successfully.
+
+That is an example of creating and using our own unchecked exception.
+
+Now let us look at a checked exception. Imagine we want to find a playlist by name. If the playlist cannot be found, we can create a playlist-not-found exception. The exception can tell us the name we searched for and which playlist names are available.
+
+The key difference is that a checked exception must be acknowledged by the code that calls the method. The method says that it may throw the playlist-not-found exception. Any code that calls it must either catch that exception or declare that it may throw it as well.
+
+So, if someone asks for the “Workout” playlist and it does not exist, we do not simply return null and continue. We can catch the exception and display a helpful message. For example: there is no playlist called Workout; the available playlists are Road Trip and Chill.
+
+Does that make sense? Kind of.
+
+So, we have seen built-in Java exceptions such as number format exceptions and index-out-of-bounds exceptions. We have also created our own exceptions. An invalid-song exception is unchecked and is used for invalid song data. A playlist-not-found exception is checked, so the compiler requires the caller to deal with it.
+
+One useful way to think about this is from the developer’s point of view. A missing playlist can be a situation from which the user can recover. You can tell them that it does not exist, show the available choices, and ask them to try again. You could even put that in a loop.
+
+Invalid song data, such as a missing title or a negative duration, shows that the program needs to enforce its rules. The code should make sure that invalid data is dealt with.
+
+I want to leave it there for today.
+
+For this week’s lab, based on the poll, it looks like we will continue in groups. You are going to work with the same group again this week. Whatever you submitted for Lab Six is your starting point for Lab Seven, so use that for Lab Seven.
+
+I will post the lab sheet tomorrow as usual. It will be a continuation of what you have done. Make sure you tag Lab Six for tomorrow and tag Lab Seven for next weekend as well, because they are two separate labs with two separate marks.
+
+If there are errors in your Lab Six, I will ignore them when marking Lab Seven. I will judge Lab Seven only on what I have asked for in Lab Seven. I just want to spell that out so nobody worries.
+
+I know I am behind on the labs, and I am trying to get to them. I am hoping to get to them this week, so everyone should have feedback by the end of the week. I have had a quick look through and they mostly look really good. There are no major issues.
+
+If it turns out that you have major issues in any of your labs, I am happy for any group to resubmit. I will give you an opportunity to resubmit if the group chooses to do so.
+
+Does anyone have any questions on this or anything in general? No? Okay. I will get this up for you as soon as I can. Thank you very much, everyone.

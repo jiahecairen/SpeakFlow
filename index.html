@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SpeakFlow</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header>
+        <p class="eyebrow">AZURE SPEECH · LISTENING PRACTICE</p>
+        <h1>SpeakFlow</h1>
+        <p class="subtitle">Natural Azure voices, adjustable speed, and word-by-word tracking.</p>
+      </header>
+
+      <details class="settings"><summary>设置 · Azure 连接与语音</summary>
+        <div class="section-heading">
+          <h2 id="settings-title">Voice settings</h2>
+          <span id="connection-status" class="status">Not connected</span>
+        </div>
+        <div class="credential-grid">
+          <label>Azure Speech key
+            <input id="speech-key" type="password" autocomplete="off" placeholder="Paste your Azure Speech key" />
+          </label>
+          <label>Azure region
+            <input id="speech-region" type="text" autocomplete="off" placeholder="e.g. italynorth" value="italynorth" />
+          </label>
+          <label>Voice / accent
+            <select id="voice">
+              <option value="en-US-JennyNeural">US English — Jenny</option>
+              <option value="en-US-GuyNeural">US English — Guy</option>
+              <option value="en-GB-SoniaNeural">British English — Sonia</option>
+              <option value="en-GB-RyanNeural">British English — Ryan</option>
+              <option value="en-AU-NatashaNeural">Australian English — Natasha</option>
+              <option value="en-AU-WilliamNeural">Australian English — William</option>
+            </select>
+          </label>
+          <label>Speed <output id="rate-label" for="rate">1.00×</output>
+            <input id="rate" type="range" min="0.6" max="1.4" step="0.05" value="1" />
+          </label>
+        </div>
+        <div class="controls"><button id="save-settings">保存设置</button><button id="forget-key">清除保存的密钥</button></div>
+        <p id="settings-message" class="hint">保存到此浏览器本地，刷新后自动恢复。请仅在自己的电脑上保存。</p>
+      </details>
+
+      <section class="library settings" aria-label="文本库">
+        <div class="section-heading"><h2>我的文本库</h2><select id="category-filter" aria-label="按分类筛选"><option value="">全部分类</option></select></div>
+        <div class="library-edit">
+          <label>材料<select id="document-list"></select></label>
+          <label>名称<input id="document-name" maxlength="120" /></label>
+          <label>分类<input id="document-category" maxlength="60" placeholder="例如：Java / 日常英语" /></label>
+        </div>
+        <div class="controls"><button id="save-document">保存名称与分类</button><button id="export-document">下载 TXT</button><button id="publish-document">发布这篇到 GitHub</button></div>
+        <p id="library-message" class="hint" role="status">导入 TXT 后自动保存到本机浏览器。发布后，材料将可通过网上文本库访问。</p>
+        <details><summary>GitHub 发布连接</summary>
+          <div class="library-edit"><label>仓库<input id="github-repo" value="jiahecairen/SpeakFlow" /></label><label>GitHub Token（仅本次标签页）<input id="github-token" type="password" autocomplete="off" /></label></div>
+          <p class="hint">Token 需要此仓库 Contents 的读写权限；每次发布会更新所选 TXT 及在线目录。公开仓库中的文本任何人都可访问。Azure 密钥不会上传。</p>
+        </details>
+      </section>
+
+      <section class="controls" aria-label="Playback controls">
+        <button id="previous" type="button" title="Previous paragraph">Previous</button>
+        <button id="play" class="primary" type="button">Play</button>
+        <button id="next" type="button" title="Next paragraph">Next</button>
+        <button id="restart" type="button">Restart paragraph</button>
+        <label class="upload">Choose a TXT file<input id="file-picker" type="file" accept="text/plain,.txt" /></label>
+      </section>
+
+      <section class="assessment" aria-labelledby="assessment-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="assessment-title">Read aloud and receive feedback</h2>
+            <p>Read the first sentence shown in the recording prompt, then pause for your score.</p>
+          </div>
+          <button id="record-score" class="record" type="button">Record &amp; score</button>
+        </div>
+        <div id="score-card" class="score-card" hidden aria-live="polite">
+          <div><span>Overall</span><strong id="score-overall">—</strong></div>
+          <div><span>Accuracy</span><strong id="score-accuracy">—</strong></div>
+          <div><span>Fluency</span><strong id="score-fluency">—</strong></div>
+          <div><span>Completeness</span><strong id="score-completeness">—</strong></div>
+          <div><span>Prosody</span><strong id="score-prosody">—</strong></div>
+        </div>
+        <p id="assessment-message" class="hint">Use the same Azure key and region above. Your recording is sent to Azure only for this assessment.</p>
+      </section>
+
+      <section class="progress-card" aria-label="Listening progress">
+        <div class="progress-copy"><span id="progress-label">Paragraph 1 of 1</span><span id="time-label">Ready</span></div>
+        <input id="paragraph-seek" type="range" min="0" max="0" value="0" aria-label="Jump to paragraph" />
+      </section>
+
+      <article id="reader" class="reader" aria-live="polite"></article>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/microsoft-cognitiveservices-speech-sdk@1.46.0/distrib/browser/microsoft.cognitiveservices.speech.sdk.bundle-min.js"></script>
+    <script src="app.js"></script>
+    <script src="library.js"></script>
+  </body>
+</html>

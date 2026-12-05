@@ -1,0 +1,39 @@
+# SpeakFlow (Azure Speech)
+
+## Text library and online access
+
+Import TXT files to save them in this device's browser storage. Rename materials, assign categories, filter the library, and download UTF-8 TXT backups. Browser storage is device-specific and can be cleared by browser settings.
+
+The public library is listed in `library.json`, with files in `texts/`. GitHub Pages publishes the app and these materials after each push to main. Use “发布这篇到 GitHub” to publish a selected document from the app. Supply a fine-grained GitHub token with Contents read/write permission to this repository; the token is kept in the current page only and never saved. Uploaded documents in a public repository are public.
+
+Azure settings remain in browser localStorage and are never included in the repository or published text catalog. Configure the Azure connection separately on mobile. Microphone recording needs HTTPS (GitHub Pages) or localhost. Phone layouts support touch controls and single-column settings.
+
+Updated usage: see 使用说明.md. Azure key, region, voice and speed can now be saved in the Settings panel to browser localStorage. The key is stored locally in plain text until cleared. Pronunciation assessment now uses the first sentence of the selected paragraph; the optional prosody add-on is disabled. Start with start.command on macOS, using the fixed address http://localhost:8765 . These notes supersede the older instructions below.
+
+This is a local, browser-based player for the accompanying `lecture.txt` file. It reads text with Azure Speech, highlights the current word, lets you choose an English accent, changes speed, and resumes from a chosen paragraph. It also scores your reading of the current paragraph.
+
+## Use it
+
+1. Create an Azure AI Speech resource and copy its **key** and **region**.
+2. In this folder, start a local web server, then open its local address in a browser. For example:
+
+   ```sh
+   python3 -m http.server 8000
+   ```
+
+3. Open `http://localhost:8000` in a browser.
+4. Paste the Speech key and region, select an accent and speed, then choose **Play**.
+
+The key is kept only in the current browser tab; it is not stored in the text file or source code. To practise another text, use **Choose a TXT file**.
+
+## Pronunciation assessment
+
+Select a short paragraph, then choose **Record & score** and allow your browser to use the microphone. Read the paragraph and pause when finished; Azure returns the result automatically. The player shows overall pronunciation, accuracy, fluency, completeness, and prosody scores on a 0–100 scale. Words marked pink are the ones Azure assessed as needing practice.
+
+The assessment is intentionally paragraph-by-paragraph. This keeps each recording short and makes the feedback actionable. Azure evaluates the microphone audio for this feature; no recording is saved by the player.
+
+## Notes
+
+- The player needs an internet connection to load Azure Speech and the Azure Speech browser library.
+- The default voice list includes US, British, and Australian English. You can replace or extend the options in `index.html` with voices enabled for your Azure resource.
+- The app is designed to be run via a local server rather than double-clicking `index.html`, so the starter transcript can load reliably.
