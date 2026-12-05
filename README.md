@@ -1,5 +1,11 @@
 # SpeakFlow (Azure Speech)
 
+## End recording and submit immediately
+
+During reading, click “结束并评分”, press Enter, or press R again to close audio input and ask Azure for the final assessment. Escape cancels instead. Recognizing the final words with sufficient sentence coverage also closes input automatically after a brief 200 ms tail buffer. This avoids clipping the last sound while removing the silence wait. The microphone stops before the network result arrives; evaluation still needs Azure response time.
+
+Audio is captured as mono PCM, resampled to 16 kHz, and pushed into the Speech SDK. End-of-input closes the push stream while preserving the recognizer until its final callback. Recording shows recognized-word progress; microphone startup and evaluation show indeterminate progress rather than a fabricated percentage. A 28-second recording limit and 20-second result timeout keep the interface bounded.
+
 ## Reading shortcuts, phonemes and dictionary
 
 On the reading page: Space plays/pauses the example; Left/Up and Right/Down select the previous/next sentence without autoplay; R starts/cancels microphone assessment; Escape stops. Shortcuts do not intercept typing, composition or modal dialogs. During recording only R/Escape are enabled.
