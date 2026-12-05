@@ -1,5 +1,5 @@
 const v=id=>document.getElementById(id);
-const vocabState={cards:[],progress:{},queue:[],done:0,revealed:false,audio:null,audioUrl:null,audioGeneration:0};
+const vocabState={cards:[],progress:{},queue:[],done:0,revealed:false,selectedGrade:null,audio:null,audioUrl:null,audioGeneration:0};
 const progressKey='speakflow.vocabulary.progress.v1';
 let autoVocabAudio=true;
 try{autoVocabAudio=localStorage.getItem('speakflow.vocabulary.auto-audio')!=='false';}catch{}
@@ -12,6 +12,7 @@ function stopVocabAudio(){vocabState.audioGeneration++;if(vocabState.audio){voca
 function showVocabCard(){
   if(typeof resetVocabAssessment==='function')resetVocabAssessment();
   stopVocabAudio();vocabState.revealed=false;v('vocab-answer').classList.add('is-concealed');v('vocab-answer').setAttribute('aria-expanded','false');v('vocab-answer-content').hidden=true;v('vocab-answer-prompt').hidden=false;
+  vocabState.selectedGrade=null;v('vocab-grades').hidden=true;paintVocabSelection();
   const card=vocabState.queue[0];v('vocab-card').hidden=!card;
   if(!card){vocabMessage(vocabState.done?'本轮完成！记忆进度已保存。可切换练习方式继续。':'当前没有符合条件的词。可以选择新词或全部词汇自由练习。');return;}
   v('vocab-position').textContent=`本轮已练 ${vocabState.done} 次 · 剩余 ${vocabState.queue.length} 张`;
@@ -21,17 +22,28 @@ function showVocabCard(){
   vocabMessage('先回忆含义，点击释义区域查看答案。');
   if(autoVocabAudio)v('vocab-audio').click();
 }
-function revealVocab(){if(!vocabState.queue.length)return;vocabState.revealed=true;v('vocab-answer').classList.remove('is-concealed');v('vocab-answer').setAttribute('aria-expanded','true');v('vocab-answer-content').hidden=false;v('vocab-answer-prompt').hidden=true;}
+function paintVocabSelection(){for(const button of document.querySelectorAll('[data-grade]')){const selected=Number(button.dataset.grade)===vocabState.selectedGrade;button.classList.toggle('is-selected',selected);button.setAttribute('aria-pressed',String(selected));}}
+function revealVocab(){if(!vocabState.queue.length||vocabState.revealed||vocabAssessmentActive())return;vocabState.revealed=true;v('vocab-answer').classList.remove('is-concealed');v('vocab-answer').setAttribute('aria-expanded','true');v('vocab-answer-content').hidden=false;v('vocab-answer-prompt').hidden=true;v('vocab-grades').hidden=false;v('vocab-audio').click();vocabMessage('答案已显示，请选择记忆程度，再确认进入下一词。');}
+function chooseVocabGrade(grade=null){
+  if(!vocabState.queue.length||vocabAssessmentActive())return;
+  const firstReveal=!vocabState.revealed;
+  if(firstReveal)revealVocab();
+  if(grade===null){if(!firstReveal&&vocabState.selectedGrade!==null)gradeVocab(vocabState.selectedGrade);else if(!firstReveal)vocabMessage('请先选择认识、模糊或忘记了，再确认提交。');return;}
+  if(![1,2,3].includes(grade))return;
+  if(!firstReveal&&vocabState.selectedGrade===grade){gradeVocab(grade);return;}
+  vocabState.selectedGrade=grade;paintVocabSelection();
+  vocabMessage(`已选“${({3:'认识',2:'模糊',1:'忘记了'})[grade]}”，再按空格或再次选择此项确认。`);
+}
 function gradeVocab(grade){
-  const card=vocabState.queue[0];if(!card||vocabAssessmentActive())return;
+  const card=vocabState.queue[0];if(!card||!vocabState.revealed||grade!==vocabState.selectedGrade||vocabAssessmentActive())return;
   const next={...vocabState.progress,[card.id]:scheduleVocabulary(getVocabularyProgress(vocabState.progress,card.id),grade)};
   try{saveVocabProgress(next);}catch{vocabMessage('浏览器无法保存进度，请先导出备份；本卡尚未跳过。');return;}
   vocabState.queue.shift();if(grade===1)vocabState.queue.push(card);vocabState.done++;vocabStats();showVocabCard();
 }
 v('vocab-start').onclick=()=>{const limit=v('vocab-limit').value;vocabState.queue=vocabularyQueue(vocabState.cards,vocabState.progress,v('vocab-mode').value,v('vocab-category').value).slice(0,limit==='all'?undefined:Number(limit));vocabState.done=0;showVocabCard();};
-v('vocab-answer').onclick=revealVocab;
-v('vocab-answer').onkeydown=e=>{if(e.code==='Enter'||e.code==='Space'){e.preventDefault();e.stopPropagation();revealVocab();}};
-for(const button of document.querySelectorAll('[data-grade]'))button.onclick=()=>gradeVocab(Number(button.dataset.grade));
+v('vocab-answer').onclick=()=>{if(!vocabState.revealed)chooseVocabGrade();};
+v('vocab-answer').onkeydown=e=>{if(e.repeat)return;if(e.code==='Enter'||e.code==='Space'){e.preventDefault();e.stopPropagation();chooseVocabGrade();}};
+for(const button of document.querySelectorAll('[data-grade]'))button.onclick=()=>chooseVocabGrade(Number(button.dataset.grade));
 v('vocab-audio').onclick=async()=>{
   const card=vocabState.queue[0];if(!card||vocabAssessmentActive())return;stopVocabAudio();const token=vocabState.audioGeneration;
   try{
@@ -48,7 +60,7 @@ v('vocab-audio').onclick=async()=>{
 v('vocab-browse').onclick=()=>{const root=v('vocab-list');root.replaceChildren();for(const card of vocabState.cards.filter(c=>!v('vocab-category').value||c.category===v('vocab-category').value)){const p=document.createElement('p'),strong=document.createElement('strong');strong.textContent=card.term;p.append(strong,document.createTextNode(' · '+card.zh));root.append(p);}v('vocab-list-dialog').showModal();};v('vocab-list-close').onclick=()=>v('vocab-list-dialog').close();
 v('vocab-export').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({version:1,exportedAt:new Date().toISOString(),progress:vocabState.progress},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='speakflow-vocabulary-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 v('vocab-import').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>2000000)throw Error('备份过大。');const data=JSON.parse(await file.text());if(data.version!==1||!data.progress||typeof data.progress!=='object'||Array.isArray(data.progress))throw Error('不是有效的词汇备份。');const next={...vocabState.progress};for(const [id,p]of Object.entries(data.progress)){if(!vocabState.cards.some(c=>c.id===id))continue;if(!p||!Number.isFinite(p.due)||!Number.isFinite(p.interval)||p.interval<0||!Number.isInteger(p.seen)||p.seen<1)throw Error('备份包含无效进度。');next[id]={seen:p.seen,lapses:Number.isInteger(p.lapses)?Math.max(0,p.lapses):0,interval:Math.min(90,p.interval),due:p.due,lastReviewed:Number.isFinite(p.lastReviewed)?p.lastReviewed:Date.now()};}saveVocabProgress(next);vocabState.queue=[];showVocabCard();vocabStats();vocabMessage('备份已合并恢复，请重新开始本轮。');}catch(error){vocabMessage('导入失败：'+error.message);}finally{e.target.value='';}};
-document.addEventListener('keydown',e=>{if(e.defaultPrevented||e.repeat||e.metaKey||e.ctrlKey||e.altKey||e.isComposing||document.querySelector('dialog[open]')||e.target.closest('input,textarea,select,[contenteditable="true"]')||!vocabState.queue.length)return;if(vocabAssessmentActive())return;if(!['Space','KeyQ','KeyW','KeyE','KeyP'].includes(e.code))return;e.preventDefault();if(e.code==='Space'){if(!vocabState.revealed)revealVocab();}else if(e.code==='KeyP')v('vocab-audio').click();else gradeVocab({KeyQ:3,KeyW:2,KeyE:1}[e.code]);});
+document.addEventListener('keydown',e=>{if(e.defaultPrevented||e.repeat||e.metaKey||e.ctrlKey||e.altKey||e.isComposing||document.querySelector('dialog[open]')||e.target.closest('input,textarea,select,[contenteditable="true"]')||!vocabState.queue.length)return;if(vocabAssessmentActive())return;if(!['Space','KeyQ','KeyW','KeyE','KeyP'].includes(e.code))return;e.preventDefault();if(e.code==='Space')chooseVocabGrade();else if(e.code==='KeyP')v('vocab-audio').click();else chooseVocabGrade({KeyQ:3,KeyW:2,KeyE:1}[e.code]);});
 window.addEventListener('pagehide',stopVocabAudio);
 async function loadVocabulary(){
   try{const response=await fetch('vocabulary.txt',{cache:'no-store'});if(!response.ok)throw Error();const text=await response.text();vocabState.cards=parseVocabulary(text);try{localStorage.setItem('speakflow.vocabulary.deck.v1',text);}catch{}}

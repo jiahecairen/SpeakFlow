@@ -11,11 +11,11 @@
     <p id="vocab-answer-prompt" class="vocab-answer-prompt">点击查看释义</p>
     <div id="vocab-answer-content" hidden><p id="vocab-meaning"></p><blockquote><p id="vocab-example"></p><p id="vocab-example-zh"></p></blockquote></div>
   </div>
-  <div class="vocab-grades" aria-label="记忆自评"><button data-grade="3">认识</button><button data-grade="2">模糊</button><button data-grade="1">忘记了</button></div>
+  <div id="vocab-grades" class="vocab-grades" aria-label="记忆自评，选中后再次确认" hidden><button data-grade="3" aria-pressed="false">认识</button><button data-grade="2" aria-pressed="false">模糊</button><button data-grade="1" aria-pressed="false">忘记了</button></div>
   <div class="vocab-pronunciation"><p id="read-status" class="hint" role="status"></p><div id="assessment-activity" hidden aria-live="polite"><label id="assessment-stage" for="assessment-progress"></label><progress id="assessment-progress" max="1" value="0"></progress></div><div id="read-scores" class="score-card" hidden></div><div id="read-words" class="word-feedback"></div><div id="phoneme-feedback"></div></div>
   <p class="hint vocab-privacy">跟读可选 · 录音仅用于 Azure 美式英语评分，结果供练习参考。</p>
 </section>
 <p id="vocab-status" class="hint" role="status">正在加载精选词汇…</p><p class="hint">进度保存在当前浏览器本地，不上传 GitHub；清理浏览器数据会移除进度。</p>
 <details class="settings"><summary>备份与恢复学习记录</summary><div class="controls"><button id="vocab-export">导出学习备份</button><label class="upload">导入学习备份<input id="vocab-import" type="file" accept="application/json,.json"></label></div><p class="hint">不同设备、浏览器及本地／网页版各自保存进度；可用备份文件迁移。</p></details>
 <dialog id="vocab-list-dialog"><button id="vocab-list-close" class="dialog-close">关闭</button><h2>课程精选词汇</h2><div id="vocab-list"></div></dialog>
-</main><aside class="vocab-shortcuts" aria-label="快捷键提示">Q 认识 · W 模糊 · E 忘记了 · 空格 显示释义 · P 发音 · R 录音／提交 · Enter 提交 · Esc 取消</aside><script src="https://cdn.jsdelivr.net/npm/microsoft-cognitiveservices-speech-sdk@1.46.0/distrib/browser/microsoft.cognitiveservices.speech.sdk.bundle-min.js"></script><script src="vocab-model.js?v=1"></script><script src="vocab.js?v=1"></script><script src="vocab-assessment.js"></script><script src="phoneme-feedback.js"></script><script src="assessment.js"></script></body></html>
+</main><aside class="vocab-shortcuts" aria-label="快捷键提示">Q 认识 · W 模糊 · E 忘记了 · 首次揭晓，再按确认 · 空格 揭晓／确认 · P 发音 · R 录音／提交 · Enter 提交 · Esc 取消</aside><script src="https://cdn.jsdelivr.net/npm/microsoft-cognitiveservices-speech-sdk@1.46.0/distrib/browser/microsoft.cognitiveservices.speech.sdk.bundle-min.js"></script><script src="vocab-model.js?v=1"></script><script src="vocab.js?v=1"></script><script src="vocab-assessment.js"></script><script src="phoneme-feedback.js"></script><script src="assessment.js"></script></body></html>
