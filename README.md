@@ -1,5 +1,11 @@
 # SpeakFlow (Azure Speech)
 
+## Listening timer, directory queues and repeat
+
+On the listening page, “定时停止” supports 5/15/30/60 minute presets and custom 1–720 minute deadlines. The countdown continues while playback is paused and survives refresh. Expiry stops active audio and invalidates pending synthesis callbacks. It takes priority over repeat modes. Suspended devices can delay browser execution; the wall-clock deadline is rechecked on visibility and page restoration.
+
+Choose single article, repeat article, play list once, or repeat list. “播放目录” uses existing category paths: `Java` includes `Java/Week1` and `Java/Week2`. “目录与播放列表” shows the queue, lets you move articles up/down and play a selected article or start at the first one. Articles reached automatically begin at paragraph one, rather than a previously saved paragraph. The mode, directory and queue order are saved in this browser. The timer and queue only affect listening, not the independent reading page.
+
 ## End recording and submit immediately
 
 During reading, click “结束并评分”, press Enter, or press R again to close audio input and ask Azure for the final assessment. Escape cancels instead. Recognizing the final words with sufficient sentence coverage also closes input automatically after a brief 200 ms tail buffer. This avoids clipping the last sound while removing the silence wait. The microphone stops before the network result arrives; evaluation still needs Azure response time.

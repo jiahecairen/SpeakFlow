@@ -16,6 +16,7 @@ function refreshLibrary() {
   const list=libraryUI('document-list'); list.replaceChildren();
   documents.filter(d=>!filter.value || d.category===filter.value).forEach(d=>list.add(new Option(d.name,d.id)));
   if (selectedDocument && [...list.options].some(o=>o.value===selectedDocument.id)) list.value=selectedDocument.id;
+  if(typeof refreshListeningQueue==='function')refreshListeningQueue();
 }
 function selectDocument(id) {
   const doc=documents.find(d=>d.id===id); if (!doc) return;

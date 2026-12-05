@@ -51,6 +51,7 @@ function getParagraphAudio(index, key) {
   pendingSpeech.set(key,promise);return promise;
 }
 function playFromWord(paragraph,word) {
+  if(typeof checkSleepTimer==='function'&&checkSleepTimer())return;
   const key=paragraphAudioKey(paragraph);
   if(state.current===paragraph && state.audio && state.playbackKey===key && state.audioMode!=='rest'){seekWord(word);return;}
   if(pendingParagraphKey===key){pendingWord=word;highlightAt(wordsOf(state.paragraphs[paragraph])[word].offset);return;}
@@ -72,6 +73,7 @@ function seekWord(index) {
   if(audio.readyState>=1)seek();else audio.addEventListener('loadedmetadata',seek,{once:true});
 }
 async function startCurrent(word=0) {
+  if(typeof checkSleepTimer==='function'&&checkSleepTimer())return;
   if(!el.key.value.trim()||!el.region.value.trim()){setStatus('Add your Azure key and region','error');return;}
   if(!window.SpeechSDK){setStatus('Azure Speech library did not load','error');return;}
   stopAssessment();closeSpeech();clearHighlight();
@@ -80,6 +82,7 @@ async function startCurrent(word=0) {
   el.play.textContent='Cancel';setStatus('Generating paragraph audio…');
   try{
     let entry=await getParagraphAudio(paragraph,key);
+    if(typeof checkSleepTimer==='function'&&checkSleepTimer())return;
     if(generation!==playbackGeneration)return;
     const target=pendingWord;pendingParagraphKey=null;state.loadingAudio=false;
     state.audioMode=entry.mode;
@@ -87,6 +90,7 @@ async function startCurrent(word=0) {
       state.loadingAudio=true;el.play.textContent='Cancel';
       const suffix=state.paragraphs[paragraph].slice(wordsOf(state.paragraphs[paragraph])[target].offset);
       entry={...entry,blob:await restSpeech(ssml(suffix),{key:el.key.value.trim(),region:el.region.value.trim().toLowerCase()})};
+      if(typeof checkSleepTimer==='function'&&checkSleepTimer())return;
       if(generation!==playbackGeneration)return;
       state.loadingAudio=false;
     }
@@ -103,7 +107,7 @@ async function startCurrent(word=0) {
       el.time.textContent=`${audio.currentTime.toFixed(1)}s / ${Number.isFinite(audio.duration)?audio.duration.toFixed(1):'…'}s`;
     };
     audio.onerror=()=>{if(generation===playbackGeneration){closeSpeech();setStatus('Audio playback failed. Please try again.','error');}};
-    audio.onended=()=>{if(generation!==playbackGeneration)return;closeSpeech();if(state.current+1<state.paragraphs.length){state.current++;updateReader();startCurrent();}else setStatus('Finished','connected');};
+    audio.onended=()=>{if(generation!==playbackGeneration)return;if(typeof checkSleepTimer==='function'&&checkSleepTimer())return;closeSpeech();if(state.current+1<state.paragraphs.length){state.current++;updateReader();startCurrent();}else if(typeof onListeningArticleEnded==='function')onListeningArticleEnded();else setStatus('Finished','connected');};
     if(entry.mode==='rest'){
       setStatus('HTTPS 备用朗读：逐词时间同步暂不可用；点击单词仍可从该词重新生成播放。');
       highlightAt(wordsOf(state.paragraphs[paragraph])[target]?.offset||0);

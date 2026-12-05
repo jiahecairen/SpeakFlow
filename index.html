@@ -69,6 +69,13 @@
       </section>
 
       <p id="playback-message" class="hint" role="status"></p>
+      <section class="listening-options settings" aria-label="播放模式与定时">
+        <div class="toolbar"><button id="open-timer">◷ 定时停止</button><button id="open-queue">目录与播放列表</button></div>
+        <div class="library-edit"><label>播放模式<select id="play-mode"><option value="single">单篇播放 · 结束后停止</option><option value="repeat-one">单文章循环</option><option value="list">列表顺序播放</option><option value="repeat-list">列表循环</option></select></label><label>播放目录<select id="play-folder"><option value="">全部文章</option></select></label></div>
+        <p id="queue-status" class="hint" role="status"></p>
+      </section>
+      <dialog id="timer-dialog"><button data-close="timer-dialog" class="dialog-close">关闭</button><h2>倒计时停止播放</h2><p class="hint">到时立即停止，包括循环播放和等待生成的音频。暂停时倒计时仍继续；刷新后保留截止时间。设备休眠时浏览器可能延迟执行。</p><div class="controls"><button data-minutes="5">5 分钟</button><button data-minutes="15">15 分钟</button><button data-minutes="30">30 分钟</button><button data-minutes="60">60 分钟</button></div><label>自定义分钟数<input id="timer-minutes" type="number" min="1" max="720" value="15"></label><div class="controls"><button id="start-timer" class="primary">开始倒计时</button><button id="cancel-timer">取消定时</button></div><p id="timer-status" role="status" class="hint">未设置</p></dialog>
+      <dialog id="queue-dialog"><button data-close="queue-dialog" class="dialog-close">关闭</button><h2>目录播放列表</h2><p class="hint">目录包含其子目录，例如 Java 包含 Java/Week1。按下面的顺序播放；可调整顺序或从指定文章开始。</p><button id="play-folder-start" class="primary">从目录第一篇开始</button><ol id="queue-items" class="queue-items"></ol></dialog>
       <section class="progress-card" aria-label="Listening progress">
         <div class="progress-copy"><span id="progress-label">Paragraph 1 of 1</span><span id="time-label">Ready</span></div>
         <input id="paragraph-seek" type="range" min="0" max="0" value="0" aria-label="Jump to paragraph" />
@@ -80,9 +87,10 @@
 
     <script src="https://cdn.jsdelivr.net/npm/microsoft-cognitiveservices-speech-sdk@1.46.0/distrib/browser/microsoft.cognitiveservices.speech.sdk.bundle-min.js"></script>
     <script src="app.js?v=split-1"></script>
-    <script src="playback.js?v=connection-1"></script>
+    <script src="playback.js?v=queue-1"></script>
     <script src="sentences.js?v=split-1"></script>
     <script src="listening.js?v=split-1"></script>
-    <script src="library.js"></script>
+    <script src="library.js?v=queue-1"></script>
+    <script src="queue.js?v=queue-1"></script>
   </body>
 </html>

@@ -21,7 +21,7 @@ jobs:
       - uses: actions/configure-pages@v5
       - run: |
           mkdir _site
-          cp index.html read.html app.js playback.js listening.js sentences.js read.js assessment.js word-tools.js library.js styles.css lecture.txt library.json _site/
+          cp index.html read.html app.js playback.js listening.js queue.js sentences.js read.js assessment.js word-tools.js library.js styles.css lecture.txt library.json _site/
           cp -r texts _site/
       - uses: actions/upload-pages-artifact@v3
         with:
