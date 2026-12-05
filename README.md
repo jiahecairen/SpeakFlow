@@ -1,5 +1,9 @@
 # SpeakFlow (Azure Speech)
 
+## Click a word to listen
+
+Click any word (or focus it and press Enter/Space) to start playback there. The first request synthesizes the full paragraph and obtains Azure word timestamps; subsequent clicks seek the cached audio. Up to twelve paragraph recordings are cached in memory. Changing voice, speed, or region generates separate audio. Cache is cleared on page reload; neither audio nor credentials are published to GitHub. Timing is available for words returned by Azure; if a word has no timing, choose a neighbouring word.
+
 ## Text library and online access
 
 Import TXT files to save them in this device's browser storage. Rename materials, assign categories, filter the library, and download UTF-8 TXT backups. Browser storage is device-specific and can be cleared by browser settings.

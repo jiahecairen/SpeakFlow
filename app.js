@@ -30,6 +30,10 @@ function render() {
       p.append(document.createTextNode(paragraph.slice(cursor, word.offset)));
       const span = document.createElement("span");
       span.className = "word"; span.dataset.word = wordIndex; span.textContent = word.text;
+      span.tabIndex = 0; span.setAttribute('role', 'button');
+      span.setAttribute('aria-label', `Play from ${word.text}`);
+      span.addEventListener('click', event => { event.stopPropagation(); playFromWord(paragraphIndex, wordIndex); });
+      span.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') {event.preventDefault(); event.stopPropagation(); playFromWord(paragraphIndex, wordIndex);} });
       p.append(span); cursor = word.offset + word.length;
     });
     p.append(document.createTextNode(paragraph.slice(cursor)));
@@ -62,6 +66,8 @@ function highlightAt(offset) {
 }
 
 function closeSpeech() {
+  if (state.audio) { state.audio.onended = null; state.audio.pause(); state.audio.removeAttribute('src'); state.audio.load(); state.audio = null; }
+  if (state.audioUrl) { URL.revokeObjectURL(state.audioUrl); state.audioUrl = null; }
   ++playbackGeneration;
   clearInterval(boundaryTimer); boundaryTimer = null;
   const synth = state.synthesizer, destination = state.destination;
@@ -144,7 +150,7 @@ function ssml(text) {
   return `<speak version="1.0" xml:lang="en-US" xmlns="http://www.w3.org/2001/10/synthesis"><voice name="${el.voice.value}"><prosody rate="${rate}">${escaped}</prosody></voice></speak>`;
 }
 
-function startCurrent() {
+function legacyStartCurrent() {
   const key = el.key.value.trim(); const region = el.region.value.trim();
   if (!key || !region) { setStatus("Add your Azure key and region", "error"); return; }
   if (!window.SpeechSDK) { setStatus("Azure Speech library did not load", "error"); return; }

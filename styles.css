@@ -61,6 +61,8 @@ button.record.recording { background: #f37082; border-color: #f37082; color: #2b
 .reader p.active { background: rgba(119, 231, 194, .11); box-shadow: inset 3px 0 #77e7c2; }
 .reader p:not(.active) { opacity: .7; }
 .word { border-radius: 4px; transition: background .08s, color .08s; }
+.word { cursor: pointer; }
+.word:hover,.word:focus-visible { outline: 1px solid #77e7c2; background: #294c69; }
 .word.spoken { background: #ffce76; color: #251807; }
 @media (max-width: 760px) { .app-shell { width: min(100% - 22px, 1040px); padding-top: 30px; } .credential-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 600px) { .score-card { grid-template-columns: 1fr 1fr; } }

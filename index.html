@@ -90,11 +90,13 @@
         <input id="paragraph-seek" type="range" min="0" max="0" value="0" aria-label="Jump to paragraph" />
       </section>
 
-      <article id="reader" class="reader" aria-live="polite"></article>
+      <p class="hint">点击任意单词，从该词开始播放。首次播放需先生成整段音频。</p>
+      <article id="reader" class="reader"></article>
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/microsoft-cognitiveservices-speech-sdk@1.46.0/distrib/browser/microsoft.cognitiveservices.speech.sdk.bundle-min.js"></script>
-    <script src="app.js"></script>
+    <script src="app.js?v=word-seek-1"></script>
+    <script src="playback.js?v=word-seek-1"></script>
     <script src="library.js"></script>
   </body>
 </html>
