@@ -1,6 +1,7 @@
 let capture=null, endWordTimer=null;
 function assessmentPhase(phase,count=0,total=1){
   reading.assessing=phase==='evaluating';
+  if(typeof onAssessmentPhase==='function')onAssessmentPhase(phase);
   const active=['opening','recording','evaluating'].includes(phase),progress=rui('assessment-progress');
   rui('assessment-activity').hidden=phase==='idle';
   progress.max=Math.max(1,total);

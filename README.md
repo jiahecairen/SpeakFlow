@@ -2,11 +2,13 @@
 
 ## Curated vocabulary practice
 
-`vocab.html` adds an independent memory-card mode with 52 selected Java terms, useful development verbs, classroom expressions and lab vocabulary. Basic function words are excluded. The curated `vocabulary.txt` uses `[CARD]` blocks with `[TERM]`, `[POS]`, `[ZH]`, `[EXAMPLE_EN]`, `[EXAMPLE_ZH]` and `[CATEGORY]` fields. Examples are selected or lightly adapted from the lecture for learning, not presented as verbatim quotations.
+`vocab.html` adds an independent memory-card mode with 52 selected words and technical phrases covering Java, development and lab vocabulary. Basic function words are excluded; meaningful technical terms and useful expressions are included. The curated `vocabulary.txt` uses `[CARD]` blocks with `[TERM]`, `[POS]`, `[ZH]`, `[EXAMPLE_EN]`, `[EXAMPLE_ZH]` and `[CATEGORY]` fields. Examples are selected or lightly adapted from the lecture for learning, not presented as verbatim quotations.
 
-Recall the meaning before revealing it, then rate 1 (again), 2 (uncertain) or 3 (remembered). Again cards return within the current session and remain due shortly; uncertain cards are due the following day. Remembered cards receive gradually longer review intervals. Use new-only, due-only or free practice, category filters and 10/20/all-card rounds. Space reveals, 1/2/3 rate, and P pronounces the term.
+Recall the meaning before revealing it, then choose remembered, uncertain or forgotten. Again cards return within the current session and remain due shortly; uncertain cards are due the following day. Remembered cards receive gradually longer review intervals. Use new-only, due-only or free practice, category filters and 10/20/all-card rounds. Space reveals; Q means remembered, W uncertain, E forgotten, and P pronounces the term. Buttons appear in that same left-to-right order, with shortcut hints only in small grey text at the page edge.
 
 Learning history, due dates and cached deck text stay in browser localStorage and are never sent to GitHub. Export/import JSON backups to transfer progress between devices or between localhost and the hosted site. Deleting browser data removes local progress. Word audio uses Azure when configured in the listening settings, or the device voice otherwise. Hosting still requires a network connection to load the page initially; this is not an installed offline app.
+
+New cards pronounce automatically; the saved checkbox can turn this off. Optional word pronunciation assessment reuses the speaking microphone and Azure scoring pipeline, with manual submission and actual phoneme feedback. R starts/submits recording, Enter submits, Esc cancels; memory grading and demonstration audio are disabled while scoring. Azure credentials come from saved listening/speaking settings. Scores do not change memory ratings.
 
 ## Bilingual tagged TXT and display modes
 
