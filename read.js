@@ -10,7 +10,7 @@ function chooseSentence(index){halt();reading.index=Math.max(0,Math.min(index,re
 function saveReadingPosition(){try{localStorage.setItem('speakflow.read.position',JSON.stringify({id:reading.article.id,index:reading.index}));}catch{}}
 function chooseArticle(id,index=0){const doc=reading.documents.find(d=>d.id===id);if(!doc)return;halt();reading.article=doc;
   // Title and Topic lines remain in the library but are excluded from spoken practice.
-  reading.sentences=sentenceRanges(doc.text.replace(/\r/g,'')).filter(s=>!s.heading);if(!reading.sentences.length)reading.sentences=sentenceRanges(doc.text);
+  const english=englishOnly(doc.text);reading.sentences=sentenceRanges(english).filter(s=>!s.heading);if(!reading.sentences.length)reading.sentences=sentenceRanges(english);
   rui('read-title').textContent=doc.name;rui('read-article').value=id;rui('read-sentence').replaceChildren(...reading.sentences.map((s,i)=>new Option(`${i+1}. ${s.text}`,i)));chooseSentence(index);
 }
 function showArticles(){const category=rui('read-category').value,docs=reading.documents.filter(d=>!category||d.category===category);rui('read-article').replaceChildren(...docs.map(d=>new Option(d.name,d.id)));if(docs.some(d=>d.id===reading.article?.id))rui('read-article').value=reading.article.id;}

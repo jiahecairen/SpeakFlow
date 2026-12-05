@@ -27,7 +27,7 @@ function setStatus(message, type = "") {
     el.key.focus();
   }
 }
-function splitParagraphs(text) { return text.replace(/\r/g, "").split(/\n\s*\n/).map(p => p.trim()).filter(Boolean); }
+function splitParagraphs(text) { return parseReadingDocument(text).map(p=>p.en); }
 function wordsOf(text) { return [...text.matchAll(/[A-Za-z]+(?:['’][A-Za-z]+)?|\d+(?:\.\d+)?/g)].map(match => ({ text: match[0], offset: match.index, length: match[0].length })); }
 
 function render() {
@@ -48,10 +48,13 @@ function render() {
       p.append(span); cursor = word.offset + word.length;
     });
     p.append(document.createTextNode(paragraph.slice(cursor)));
+    const translation=state.translations?.[paragraphIndex];
+    if(translation){const button=document.createElement('button');button.type='button';button.className='paragraph-translation';button.dataset.revealed='false';button.setAttribute('aria-expanded','false');const label=document.createElement('span');label.className='translation-label';label.textContent='点击显示中文';const text=document.createElement('span');text.className='translation-text';text.lang='zh-CN';text.textContent=translation;button.append(label,text);button.onclick=event=>{event.stopPropagation();button.dataset.revealed=button.dataset.revealed==='true'?'false':'true';button.setAttribute('aria-expanded',button.dataset.revealed);applyTranslationMode();};p.append(button);}
     p.addEventListener("click", () => jumpTo(paragraphIndex, true));
     el.reader.append(p);
   });
   el.seek.max = Math.max(0, state.paragraphs.length - 1);
+  applyTranslationMode();
   updateReader();
 }
 
@@ -90,6 +93,16 @@ function closeSpeech() {
 }
 
 function stopAssessment() {}
+
+function applyTranslationMode(){
+  const select=document.getElementById('translation-mode');if(!select)return;
+  for(const button of el.reader.querySelectorAll('.paragraph-translation')){
+    const visible=select.value==='bilingual'||(select.value==='reveal'&&button.dataset.revealed==='true');button.hidden=select.value==='english';button.classList.toggle('translation-blurred',!visible);button.querySelector('.translation-text').setAttribute('aria-hidden',String(!visible));button.querySelector('.translation-label').hidden=select.value==='bilingual';button.querySelector('.translation-label').textContent=visible?'点击隐藏中文':'点击显示中文';button.setAttribute('aria-expanded',String(visible));
+  }
+}
+const translationMode=document.getElementById('translation-mode');
+try{const saved=localStorage.getItem('speakflow.translation-mode');if(['english','bilingual','reveal'].includes(saved))translationMode.value=saved;}catch{}
+translationMode.onchange=()=>{try{localStorage.setItem('speakflow.translation-mode',translationMode.value);}catch{}applyTranslationMode();};
 
 function ssml(text) {
   const escaped = text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");

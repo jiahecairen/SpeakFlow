@@ -1,3 +1,14 @@
 [
-  {"id":"java-oop","name":"Java OOP · Exceptions","category":"Java","path":"texts/java-oop.txt"}
+  {
+    "id": "java-oop",
+    "name": "Java OOP · Exceptions",
+    "category": "Java",
+    "path": "texts/java-oop.txt"
+  },
+  {
+    "id": "java-oop-bilingual",
+    "name": "Java OOP · Exceptions · 中英双语版",
+    "category": "Java",
+    "path": "texts/java-oop-bilingual.txt"
+  }
 ]

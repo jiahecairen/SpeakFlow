@@ -70,6 +70,7 @@
 
       <p id="playback-message" class="hint" role="status"></p>
       <section class="listening-options settings" aria-label="播放模式与定时">
+        <label>中文显示<select id="translation-mode"><option value="english">纯英文</option><option value="bilingual">双语 · 直接显示中英文</option><option value="reveal">点击显示 · 中文模糊</option></select></label><p class="hint">三种模式均只朗读英文。点击中文仅切换译文显示，不会启动播放。</p>
         <div class="toolbar"><button id="open-timer">◷ 定时停止</button><button id="open-queue">目录与播放列表</button></div>
         <div class="library-edit"><label>播放模式<select id="play-mode"><option value="single">单篇播放 · 结束后停止</option><option value="repeat-one">单文章循环</option><option value="list">列表顺序播放</option><option value="repeat-list">列表循环</option></select></label><label>播放目录<select id="play-folder"><option value="">全部文章</option></select></label></div>
         <p id="queue-status" class="hint" role="status"></p>
@@ -86,11 +87,12 @@
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/microsoft-cognitiveservices-speech-sdk@1.46.0/distrib/browser/microsoft.cognitiveservices.speech.sdk.bundle-min.js"></script>
-    <script src="app.js?v=split-1"></script>
+    <script src="bilingual.js?v=1"></script>
+    <script src="app.js?v=bilingual-1"></script>
     <script src="playback.js?v=queue-1"></script>
     <script src="sentences.js?v=split-1"></script>
     <script src="listening.js?v=split-1"></script>
-    <script src="library.js?v=queue-1"></script>
+    <script src="library.js?v=bilingual-1"></script>
     <script src="queue.js?v=queue-1"></script>
   </body>
 </html>

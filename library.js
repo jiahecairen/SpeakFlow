@@ -21,7 +21,8 @@ function refreshLibrary() {
 function selectDocument(id) {
   const doc=documents.find(d=>d.id===id); if (!doc) return;
   stopAssessment(); closeSpeech(); clearAssessment(); selectedDocument=doc;
-  state.paragraphs=splitParagraphs(doc.text); state.current=Math.max(0,Math.min(doc.position||0,state.paragraphs.length-1));
+  try{localStorage.setItem('speakflow.active-document',doc.id);}catch{}
+  const parsed=parseReadingDocument(doc.text);state.paragraphs=parsed.map(p=>p.en);state.translations=parsed.map(p=>p.zh); state.current=Math.max(0,Math.min(doc.position||0,state.paragraphs.length-1));
   libraryUI('document-name').value=doc.name; libraryUI('document-category').value=doc.category||'';
   render(); refreshLibrary();
 }
@@ -37,7 +38,7 @@ el.picker.addEventListener('change',async e=>{
   const file=e.target.files[0]; if (!file) return;
   try {
     if(file.size>2000000) throw Error('请选择小于 2 MB 的 TXT。');
-    const text=await file.text(); if(!text.trim()) throw Error('文件内容为空。');
+    const text=await file.text(); if(!text.trim()) throw Error('文件内容为空。');parseReadingDocument(text);
     const doc={id:crypto.randomUUID(),name:file.name.replace(/\.txt$/i,''),category:'未分类',text,position:0};
     persistLibrary([...documents,doc]); libraryUI('category-filter').value=''; selectDocument(doc.id); libraryMessage('已保存到本机文本库；也可以下载 TXT 作为独立文件。');
   } catch(error) {libraryMessage(error.message);}
@@ -83,6 +84,7 @@ async function initLibrary(){
   }catch{libraryMessage('在线目录暂不可用，本机文本仍可使用。');}
   if(!documents.length){try{const r=await fetch('lecture.txt');if(!r.ok)throw Error();documents=[{id:'java-oop',name:'Java OOP · Exceptions',category:'Java',text:await r.text(),position:0}];}catch{documents=[{id:'welcome',name:'Welcome',category:'入门',text:'Welcome to SpeakFlow. Import a text file to start practising.',position:0}];}}
   try{persistLibrary();}catch{libraryMessage('当前浏览器无法保存，刷新前请下载备份。');}
-  selectDocument(documents[0].id);
+  let savedId;try{savedId=localStorage.getItem('speakflow.active-document');}catch{}
+  selectDocument(documents.some(d=>d.id===savedId)?savedId:documents[0].id);
 }
 initLibrary();

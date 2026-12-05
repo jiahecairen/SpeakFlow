@@ -1,5 +1,22 @@
 # SpeakFlow (Azure Speech)
 
+## Bilingual tagged TXT and display modes
+
+Import regular English TXT or tagged bilingual TXT. Each audio paragraph is represented as:
+
+```text
+[EN]
+Today we are looking at exceptions.
+[/EN]
+[ZH]
+今天我们来学习异常。
+[/ZH]
+```
+
+Repeat these pairs for the full article. Tags occupy their own lines. The parser rejects unmatched or nested tags. The library stores and exports the full tagged file; listening and reading extract only EN content for Azure requests. Chinese is never passed to synthesis or pronunciation assessment. The bundled article `Java OOP · Exceptions · 中英双语版` contains 41 aligned paragraph pairs.
+
+Listening supports English only, directly visible bilingual text, and blurred Chinese revealed by clicking each translation. Clicking a translation does not play audio. The display preference and selected article persist in this browser; changing the display mode does not interrupt playback.
+
 ## Listening timer, directory queues and repeat
 
 On the listening page, “定时停止” supports 5/15/30/60 minute presets and custom 1–720 minute deadlines. The countdown continues while playback is paused and survives refresh. Expiry stops active audio and invalidates pending synthesis callbacks. It takes priority over repeat modes. Suspended devices can delay browser execution; the wall-clock deadline is rechecked on visibility and page restoration.

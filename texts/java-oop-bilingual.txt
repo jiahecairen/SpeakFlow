@@ -1,0 +1,288 @@
+[EN]
+Java OOP Lecture — Listening Practice Edition
+Topic: Exceptions, checked and unchecked exceptions, and custom exceptions
+[/EN]
+[ZH]
+Java 面向对象课程——听力练习版
+主题：异常、已检查异常、未检查异常以及自定义异常
+[/ZH]
+
+[EN]
+Today we are looking at exceptions. You have probably seen plenty of them already while running your code: perhaps you left out a semicolon, made a typo, or referred to a variable that was not found.
+[/EN]
+[ZH]
+今天我们来学习异常。你们运行代码时应该已经见过不少问题：也许漏写了分号、打错了字，或者引用了一个找不到的变量。
+[/ZH]
+
+[EN]
+The focus today is how exceptions can make our code more robust. We will look at two main categories: checked exceptions and unchecked exceptions.
+[/EN]
+[ZH]
+今天的重点是如何利用异常让代码更加健壮。我们会学习两大类异常：已检查异常和未检查异常。
+[/ZH]
+
+[EN]
+First, imagine we create a song called “Silent” with a duration of minus fifty seconds. The program can compile and run, and it may display that negative duration. But no song should have a negative duration. That is invalid data, so we need to validate it and deal with it.
+[/EN]
+[ZH]
+首先，假设我们创建了一首叫作 Silent 的歌曲，并把时长设为负五十秒。程序可以正常编译、运行，甚至可能显示这个负数时长。但歌曲的时长不应该是负数。这是无效数据，因此我们需要验证并妥善处理。
+[/ZH]
+
+[EN]
+Remember the bank-account example from earlier? We prevented negative values from being added to an account. It is the same general idea here: strengthen the code so that unexpected or invalid input is handled properly.
+[/EN]
+[ZH]
+还记得之前的银行账户例子吗？我们阻止了向账户中加入负数金额。这里的总体思路相同：增强代码，让程序能正确处理意外或无效的输入。
+[/ZH]
+
+[EN]
+Here is another example. We have a music library containing playlists. Suppose we look for a playlist called “Workout”, but it does not exist. If we try to use that missing playlist without first checking it, we get a null pointer exception. There is nothing there to work with.
+[/EN]
+[ZH]
+再看一个例子。我们的音乐库里有一些播放列表。假设要查找一个名为 Workout 的播放列表，但它并不存在。如果不先检查，就直接使用这个不存在的播放列表，会产生空指针异常，因为根本没有可以操作的对象。
+[/ZH]
+
+[EN]
+Yesterday we looked at try and catch. The basic idea is that we try to do something, and if an exception happens, we catch it. Yesterday, we used a concurrent modification exception with an iterator. Today, we will also catch common Java exceptions and create exceptions of our own.
+[/EN]
+[ZH]
+昨天我们学过 try 和 catch。基本思路是先尝试执行某个操作，如果发生异常，就捕获它。昨天我们在使用迭代器时遇到了并发修改异常。今天除了捕获常见的 Java 异常，我们还会创建自己的异常。
+[/ZH]
+
+[EN]
+Imagine a playlist called “Chill Vibes”. If we ask for song number ninety-nine, that should not work. There is no item at that position, so we get an index-out-of-bounds exception.
+[/EN]
+[ZH]
+假设有一个叫作 Chill Vibes 的播放列表。如果请求获取索引为九十九的歌曲，这应该无法成功，因为那个位置没有歌曲，所以会产生索引越界异常。
+[/ZH]
+
+[EN]
+You have probably seen index-out-of-bounds errors while working with arrays. The program is being asked for something that does not exist. Without exception handling, the program stops. With try and catch, we can deal with the problem and allow the rest of the program to continue.
+[/EN]
+[ZH]
+你们处理数组时应该见过索引越界错误。程序被要求获取一个不存在的元素。如果不处理异常，程序就会停止。通过 try 和 catch，我们可以处理这个问题，让程序的其余部分继续执行。
+[/ZH]
+
+[EN]
+The important thing is this: perhaps someone entered ninety-nine, but index ninety-nine may not exist. If it does not exist, catch the exception and do something useful with it. Do not just ignore it.
+[/EN]
+[ZH]
+关键在于：有人可能输入九十九，但索引九十九不一定存在。如果不存在，就捕获异常，并做些有用的处理，不要只是忽略它。
+[/ZH]
+
+[EN]
+Normally, we would use a logger. For now, we are using printed messages. A message can tell us what went wrong, but the important thing is that the program carries on instead of terminating.
+[/EN]
+[ZH]
+通常我们会使用日志记录器。目前先用打印消息代替。消息可以告诉我们哪里出了问题，但最重要的是让程序继续执行，而不是直接终止。
+[/ZH]
+
+[EN]
+Question: Could we put a check inside the method itself, so that it stops an invalid song access?
+[/EN]
+[ZH]
+提问：能不能把检查直接放进方法内部，从而阻止无效的歌曲访问？
+[/ZH]
+
+[EN]
+Answer: Yes, absolutely. That is a good way of doing it. The idea of catching an exception in the method is similar to the bank-account example. We are making the code more flexible and more robust when somebody provides input we are not expecting.
+[/EN]
+[ZH]
+回答：当然可以，这是个好办法。在方法内部捕获异常，思路和银行账户的例子相似。当有人输入我们没有预料到的内容时，这能让代码更灵活、更健壮。
+[/ZH]
+
+[EN]
+For the next example, imagine that a duration has been entered as text, with a colon in it. We want Java to turn the text into a number. However, Java cannot turn a value like “three forty-five, colon forty-five” into an integer. It fails and throws a number format exception.
+[/EN]
+[ZH]
+下一个例子中，假设有人以文本形式输入了一个时长，其中包含冒号。我们想让 Java 把这段文本转换成数字。但是，Java 无法把类似“三四五、冒号、四五”这样的值转换成整数。转换失败时，就会抛出数字格式异常。
+[/ZH]
+
+[EN]
+So we now have more than one possible exception. One problem is that the text may not be a valid number. Another problem is that it may be a valid number but still not be a valid position in the playlist.
+[/EN]
+[ZH]
+现在可能发生的异常不止一种。一个问题是文本可能不是有效的数字；另一个问题是，文本虽然能转换成数字，但这个数字并不是播放列表中的有效位置。
+[/ZH]
+
+[EN]
+We can put that behaviour into a helper method. The method receives a playlist and some text representing an index. It tries to convert the text to a number, and then tries to find the song at that position. If either stage fails, it catches the appropriate exception and reports the problem.
+[/EN]
+[ZH]
+我们可以把这种行为放到一个辅助方法里。这个方法接收播放列表，以及一段表示索引的文本。它先尝试把文本转换成数字，再尝试查找对应位置的歌曲。如果任一步骤失败，就捕获相应的异常并报告问题。
+[/ZH]
+
+[EN]
+For example, position two may return a song such as “Take Five”. If we use letters instead of a number, Java cannot convert the input. If we use a number that is outside the playlist, the index does not exist. In either case, the program can catch the problem rather than stop completely.
+[/EN]
+[ZH]
+例如，索引为二的位置可能返回 Take Five 这首歌。如果输入的是字母而不是数字，Java 就无法完成转换。如果输入的数字超出播放列表范围，对应索引就不存在。无论哪种情况，程序都可以捕获问题，而不是完全停止。
+[/ZH]
+
+[EN]
+Question: Does it stop at the first catch? For example, what if the text is not a number and the position also does not exist?
+[/EN]
+[ZH]
+提问：程序会在第一个 catch 处停下来吗？例如，输入的文本不是数字，而且对应位置也不存在，会怎么样？
+[/ZH]
+
+[EN]
+Answer: It stops at the first exception that is actually thrown. If the text cannot be converted to a number, the program never reaches the stage where it looks for a song at that position. The order of your code matters.
+[/EN]
+[ZH]
+回答：程序会在实际抛出的第一个异常处中断当前执行流程。如果文本无法转换成数字，程序就不会继续执行到按位置查找歌曲的步骤。因此，代码执行的先后顺序很重要。
+[/ZH]
+
+[EN]
+Next, there is the idea of a general catch-all. So far we have caught specific exceptions, such as index-out-of-bounds exceptions, number format exceptions, and concurrent modification exceptions. Sometimes you do not know exactly what can go wrong, so you may use a more general exception handler.
+[/EN]
+[ZH]
+接下来是通用异常捕获的概念。到目前为止，我们捕获的都是具体异常，例如索引越界异常、数字格式异常和并发修改异常。有时你并不清楚到底可能出什么问题，因此可能会使用更加通用的异常处理器。
+[/ZH]
+
+[EN]
+However, a general exception handler is usually not the best choice if you know the possible problems. It gives you less useful information when you look back at your program. If you know that the likely issues are an invalid number and an invalid index, it is better to handle those specific exceptions. A clear, customised message makes it easier to find the problem later.
+[/EN]
+[ZH]
+不过，如果已经知道可能发生哪些问题，通用异常处理器通常不是最合适的选择。回头检查程序时，它提供的信息往往不够具体。如果知道主要问题是数字无效和索引无效，最好分别处理这些具体异常。清楚、有针对性的消息，能让你之后更容易定位问题。
+[/ZH]
+
+[EN]
+There are many other kinds of exceptions. As you run your programs, watch out for them and notice what they mean. These are only a few examples.
+[/EN]
+[ZH]
+异常还有很多种。运行程序时，要注意观察这些异常，并弄清它们的含义。今天讲的只是其中几个例子。
+[/ZH]
+
+[EN]
+Now, the built-in Java exceptions are not always enough for a program that we have designed ourselves. We have classes for songs, playlists, and a music app, so we may want our own exception for an invalid song.
+[/EN]
+[ZH]
+对于我们自己设计的程序，Java 内置的异常有时还不够。我们编写了歌曲、播放列表和音乐应用等类，因此可能需要创建一个专门表示歌曲无效的异常。
+[/ZH]
+
+[EN]
+An invalid-song exception is an unchecked exception. We can use it when a song has invalid data. For example, a song needs a title, and it needs a duration greater than zero. If the title is missing or blank, we throw an invalid-song exception with a message such as, “A song needs a title.” If the duration is zero or negative, we throw an exception saying that the duration must be greater than zero seconds.
+[/EN]
+[ZH]
+歌曲无效异常是一种未检查异常，可以用来处理歌曲中的无效数据。例如，歌曲必须有标题，而且时长必须大于零。如果标题缺失或为空白，就抛出歌曲无效异常，并给出“歌曲需要有标题”这样的消息。如果时长为零或负数，就抛出异常，提示时长必须大于零秒。
+[/ZH]
+
+[EN]
+Suppose we try to create a song with no title and a negative duration. There are two problems, but the title validation happens first. Once that exception is thrown, the constructor stops, so it does not reach the duration check.
+[/EN]
+[ZH]
+假设我们尝试创建一首没有标题、时长又是负数的歌曲。虽然有两个问题，但程序先验证标题。一旦抛出异常，构造方法的执行就会停止，因此不会继续检查时长。
+[/ZH]
+
+[EN]
+If we catch the invalid-song exception where we create the song, the rest of the program can continue. If we then give the song a valid title but leave the duration negative, the duration error appears instead. Finally, if the title is valid and the duration is positive, the song is created successfully.
+[/EN]
+[ZH]
+如果在创建歌曲的地方捕获歌曲无效异常，程序的其余部分就能继续运行。接着，如果补上有效标题，但仍保留负数时长，就会出现时长错误。最后，当标题有效、时长也为正数时，歌曲就能成功创建。
+[/ZH]
+
+[EN]
+That is an example of creating and using our own unchecked exception.
+[/EN]
+[ZH]
+这就是创建并使用自定义未检查异常的例子。
+[/ZH]
+
+[EN]
+Now let us look at a checked exception. Imagine we want to find a playlist by name. If the playlist cannot be found, we can create a playlist-not-found exception. The exception can tell us the name we searched for and which playlist names are available.
+[/EN]
+[ZH]
+现在来看已检查异常。假设我们想根据名称查找播放列表。如果找不到，就可以抛出一个播放列表未找到异常。这个异常可以告诉我们查找的名称，以及当前有哪些可用的播放列表名称。
+[/ZH]
+
+[EN]
+The key difference is that a checked exception must be acknowledged by the code that calls the method. The method says that it may throw the playlist-not-found exception. Any code that calls it must either catch that exception or declare that it may throw it as well.
+[/EN]
+[ZH]
+关键区别是：调用方法的代码必须明确处理已检查异常。这个方法声明自己可能抛出播放列表未找到异常。任何调用它的代码，都必须捕获该异常，或者声明自己也可能继续抛出这个异常。
+[/ZH]
+
+[EN]
+So, if someone asks for the “Workout” playlist and it does not exist, we do not simply return null and continue. We can catch the exception and display a helpful message. For example: there is no playlist called Workout; the available playlists are Road Trip and Chill.
+[/EN]
+[ZH]
+所以，如果有人请求名为 Workout 的播放列表，而它不存在，我们不会只是返回空值后继续执行。我们可以捕获异常并显示有用的消息，例如：没有名为 Workout 的播放列表；当前可用的是 Road Trip 和 Chill。
+[/ZH]
+
+[EN]
+Does that make sense? Kind of.
+[/EN]
+[ZH]
+这样能理解吗？大概能理解。
+[/ZH]
+
+[EN]
+So, we have seen built-in Java exceptions such as number format exceptions and index-out-of-bounds exceptions. We have also created our own exceptions. An invalid-song exception is unchecked and is used for invalid song data. A playlist-not-found exception is checked, so the compiler requires the caller to deal with it.
+[/EN]
+[ZH]
+到这里，我们已经见过数字格式异常、索引越界异常等 Java 内置异常，也创建了自己的异常。歌曲无效异常是未检查异常，用于处理无效的歌曲数据；播放列表未找到异常是已检查异常，因此编译器要求调用者处理它。
+[/ZH]
+
+[EN]
+One useful way to think about this is from the developer’s point of view. A missing playlist can be a situation from which the user can recover. You can tell them that it does not exist, show the available choices, and ask them to try again. You could even put that in a loop.
+[/EN]
+[ZH]
+一个有用的理解角度是站在开发者的立场上考虑。找不到播放列表，可能是一种用户能够恢复的情况。你可以告诉用户列表不存在，显示可用选项，然后让用户重新尝试，甚至可以把这个过程放进循环。
+[/ZH]
+
+[EN]
+Invalid song data, such as a missing title or a negative duration, shows that the program needs to enforce its rules. The code should make sure that invalid data is dealt with.
+[/EN]
+[ZH]
+缺少标题、时长为负数这类无效歌曲数据，说明程序需要落实自己的规则。代码应确保这些无效数据得到处理。
+[/ZH]
+
+[EN]
+I want to leave it there for today.
+[/EN]
+[ZH]
+今天我们就讲到这里。
+[/ZH]
+
+[EN]
+For this week’s lab, based on the poll, it looks like we will continue in groups. You are going to work with the same group again this week. Whatever you submitted for Lab Six is your starting point for Lab Seven, so use that for Lab Seven.
+[/EN]
+[ZH]
+关于本周的实验，根据投票结果，我们看来会继续以小组形式进行。本周仍然和原来的组员合作。你们为实验六提交的内容，就是实验七的起点，因此请在那个基础上继续。
+[/ZH]
+
+[EN]
+I will post the lab sheet tomorrow as usual. It will be a continuation of what you have done. Make sure you tag Lab Six for tomorrow and tag Lab Seven for next weekend as well, because they are two separate labs with two separate marks.
+[/EN]
+[ZH]
+我会像往常一样，明天发布实验任务说明。这次实验会延续你们已经完成的工作。请确保在明天为实验六打好标签，并在下周末为实验七打好标签，因为这是两次独立的实验，分别计分。
+[/ZH]
+
+[EN]
+If there are errors in your Lab Six, I will ignore them when marking Lab Seven. I will judge Lab Seven only on what I have asked for in Lab Seven. I just want to spell that out so nobody worries.
+[/EN]
+[ZH]
+如果实验六中存在错误，我在批改实验七时会忽略那些错误。实验七只根据我在实验七中明确要求的内容评分。我把这一点说清楚，是希望大家不用担心。
+[/ZH]
+
+[EN]
+I know I am behind on the labs, and I am trying to get to them. I am hoping to get to them this week, so everyone should have feedback by the end of the week. I have had a quick look through and they mostly look really good. There are no major issues.
+[/EN]
+[ZH]
+我知道实验批改已经落后了，我正在尽力处理。希望这周能完成，让每个人在周末之前收到反馈。我已经快速看过一遍，大部分都做得很好，没有什么大问题。
+[/ZH]
+
+[EN]
+If it turns out that you have major issues in any of your labs, I am happy for any group to resubmit. I will give you an opportunity to resubmit if the group chooses to do so.
+[/EN]
+[ZH]
+如果发现你们之前某次实验存在严重问题，我愿意让小组重新提交。只要小组愿意，我就会提供重新提交的机会。
+[/ZH]
+
+[EN]
+Does anyone have any questions on this or anything in general? No? Okay. I will get this up for you as soon as I can. Thank you very much, everyone.
+[/EN]
+[ZH]
+大家对今天的内容，或者其他事情，还有什么问题吗？没有吗？好的，我会尽快把材料上传。非常感谢大家。
+[/ZH]
