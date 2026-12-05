@@ -19,6 +19,7 @@ function showVocabCard(){
   v('vocab-progress').max=vocabState.done+vocabState.queue.length;v('vocab-progress').value=vocabState.done;
   v('vocab-term').textContent=card.term;v('vocab-pos').textContent=({noun:'n. · 名词',verb:'v. · 动词',adjective:'adj. · 形容词','noun / modifier':'n. / 修饰语','noun phrase':'名词短语','phrasal verb':'短语动词',phrase:'短语','technical phrase':'专业术语'})[card.pos]||card.pos||'词性未标注';v('vocab-card-category').textContent=card.category;
   v('vocab-meaning').textContent=card.zh;v('vocab-example').textContent=card.example;v('vocab-example-zh').textContent=card.translation;
+  v('vocab-ipa').textContent=card.ipa?'美 '+card.ipa:'暂无音标';
   vocabMessage('先回忆含义，点击释义区域查看答案。');
   if(autoVocabAudio)v('vocab-audio').click();
 }

@@ -3,10 +3,10 @@ function getVocabularyProgress(progress,id){return Object.hasOwn(progress,id)?pr
 function parseVocabulary(text){
   const cards=[];const seen=new Set();
   for(const match of text.matchAll(/\[CARD\]\s*([\s\S]*?)\[\/CARD\]/g)){
-    const fields={};for(const tag of ['TERM','POS','ZH','EXAMPLE_EN','EXAMPLE_ZH','CATEGORY']){const m=match[1].match(new RegExp('\\['+tag+'\\]\\s*([\\s\\S]*?)\\s*\\[\\/'+tag+'\\]'));fields[tag]=m?.[1].trim()||'';}
+    const fields={};for(const tag of ['TERM','IPA','POS','ZH','EXAMPLE_EN','EXAMPLE_ZH','CATEGORY']){const m=match[1].match(new RegExp('\\['+tag+'\\]\\s*([\\s\\S]*?)\\s*\\[\\/'+tag+'\\]'));fields[tag]=m?.[1].trim()||'';}
     if(!fields.TERM||!fields.ZH)throw Error('词汇卡缺少 TERM 或 ZH 标签。');
     const id=vocabularyId(fields.TERM);if(seen.has(id))throw Error('词汇重复：'+fields.TERM);seen.add(id);
-    cards.push({id,term:fields.TERM,pos:fields.POS,zh:fields.ZH,example:fields.EXAMPLE_EN,translation:fields.EXAMPLE_ZH,category:fields.CATEGORY});
+    cards.push({id,term:fields.TERM,ipa:fields.IPA,pos:fields.POS,zh:fields.ZH,example:fields.EXAMPLE_EN,translation:fields.EXAMPLE_ZH,category:fields.CATEGORY});
   }
   if(!cards.length)throw Error('没有找到 [CARD] 词汇卡。');return cards;
 }

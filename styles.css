@@ -48,6 +48,7 @@ body { margin: 0; min-width: 0; background: radial-gradient(circle at 12% 0%, #2
 .vocab-word-focus {padding:24px 0 18px;}
 .vocab-word-focus #vocab-term {margin:8px 0 12px;line-height:1.15;}
 .vocab-pos {color:#b4c6df;font-size:.95rem;margin:0;letter-spacing:.03em;}
+.vocab-ipa {font-family:"Charis SIL","Doulos SIL","Segoe UI","Arial",sans-serif;font-size:clamp(1.05rem,3vw,1.3rem);line-height:1.6;color:#c6cee9;margin:0 0 8px;overflow-wrap:anywhere;}
 .vocab-word-actions {display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 24px;}
 .vocab-word-actions button {min-width:120px;}
 .vocab-word-actions .vocab-cancel {min-width:0;background:transparent;color:#aab8dd;border-color:transparent;}

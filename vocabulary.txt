@@ -6,6 +6,9 @@ Java OOP lecture: exceptions and lab instructions. Examples are selected or ligh
 [TERM]
 exception
 [/TERM]
+[IPA]
+/ɪkˈsɛpʃən/
+[/IPA]
 [POS]
 noun
 [/POS]
@@ -27,6 +30,9 @@ Java 异常
 [TERM]
 checked exception
 [/TERM]
+[IPA]
+/tʃɛkt ɪkˈsɛpʃən/
+[/IPA]
 [POS]
 noun phrase
 [/POS]
@@ -48,6 +54,9 @@ Java 异常
 [TERM]
 unchecked exception
 [/TERM]
+[IPA]
+/ˌʌnˈtʃɛkt ɪkˈsɛpʃən/
+[/IPA]
 [POS]
 noun phrase
 [/POS]
@@ -69,6 +78,9 @@ Java 异常
 [TERM]
 runtime
 [/TERM]
+[IPA]
+/ˈrʌnˌtaɪm/
+[/IPA]
 [POS]
 noun / modifier
 [/POS]
@@ -90,6 +102,9 @@ Java 基础
 [TERM]
 compile
 [/TERM]
+[IPA]
+/kəmˈpaɪl/
+[/IPA]
 [POS]
 verb
 [/POS]
@@ -111,6 +126,9 @@ Java 基础
 [TERM]
 compiler
 [/TERM]
+[IPA]
+/kəmˈpaɪlɚ/
+[/IPA]
 [POS]
 noun
 [/POS]
@@ -132,6 +150,9 @@ Java 基础
 [TERM]
 robust
 [/TERM]
+[IPA]
+/roʊˈbʌst/
+[/IPA]
 [POS]
 adjective
 [/POS]
@@ -153,6 +174,9 @@ Exceptions can make our code more robust.
 [TERM]
 validate
 [/TERM]
+[IPA]
+/ˈvælɪˌdeɪt/
+[/IPA]
 [POS]
 verb
 [/POS]
@@ -174,6 +198,9 @@ We need to validate it and deal with it.
 [TERM]
 validation
 [/TERM]
+[IPA]
+/ˌvælɪˈdeɪʃən/
+[/IPA]
 [POS]
 noun
 [/POS]
@@ -195,6 +222,9 @@ The title validation happens first.
 [TERM]
 invalid
 [/TERM]
+[IPA]
+/ɪnˈvælɪd/
+[/IPA]
 [POS]
 adjective
 [/POS]
@@ -216,6 +246,9 @@ That is invalid data.
 [TERM]
 input
 [/TERM]
+[IPA]
+/ˈɪnˌpʊt/
+[/IPA]
 [POS]
 noun
 [/POS]
@@ -237,6 +270,9 @@ Java 基础
 [TERM]
 handle
 [/TERM]
+[IPA]
+/ˈhændəl/
+[/IPA]
 [POS]
 verb
 [/POS]
@@ -258,6 +294,9 @@ It is better to handle those specific exceptions.
 [TERM]
 catch
 [/TERM]
+[IPA]
+/kætʃ/
+[/IPA]
 [POS]
 verb
 [/POS]
@@ -279,6 +318,9 @@ Java 异常
 [TERM]
 throw
 [/TERM]
+[IPA]
+/θroʊ/
+[/IPA]
 [POS]
 verb
 [/POS]
@@ -300,6 +342,9 @@ Java 异常
 [TERM]
 declare
 [/TERM]
+[IPA]
+/dɪˈklɛr/
+[/IPA]
 [POS]
 verb
 [/POS]
@@ -321,6 +366,9 @@ The caller must catch the exception or declare it.
 [TERM]
 null pointer exception
 [/TERM]
+[IPA]
+/nʌl ˈpɔɪntɚ ɪkˈsɛpʃən/
+[/IPA]
 [POS]
 noun phrase
 [/POS]
@@ -342,6 +390,9 @@ Java 异常
 [TERM]
 index
 [/TERM]
+[IPA]
+/ˈɪndɛks/
+[/IPA]
 [POS]
 noun
 [/POS]
@@ -363,6 +414,9 @@ Java 基础
 [TERM]
 index out of bounds
 [/TERM]
+[IPA]
+/ˈɪndɛks aʊt əv baʊndz/
+[/IPA]
 [POS]
 technical phrase
 [/POS]
@@ -384,6 +438,9 @@ Java 异常
 [TERM]
 number format exception
 [/TERM]
+[IPA]
+/ˈnʌmbɚ ˈfɔrˌmæt ɪkˈsɛpʃən/
+[/IPA]
 [POS]
 noun phrase
 [/POS]
@@ -405,6 +462,9 @@ Java 异常
 [TERM]
 concurrent modification
 [/TERM]
+[IPA]
+/kənˈkɝənt ˌmɑdəfəˈkeɪʃən/
+[/IPA]
 [POS]
 noun phrase
 [/POS]
@@ -426,6 +486,9 @@ Java 异常
 [TERM]
 iterator
 [/TERM]
+[IPA]
+/ˈɪtəˌreɪtɚ/
+[/IPA]
 [POS]
 noun
 [/POS]
@@ -447,6 +510,9 @@ Java 基础
 [TERM]
 array
 [/TERM]
+[IPA]
+/əˈreɪ/
+[/IPA]
 [POS]
 noun
 [/POS]
@@ -468,6 +534,9 @@ Java 基础
 [TERM]
 parse
 [/TERM]
+[IPA]
+/pɑrs/
+[/IPA]
 [POS]
 verb
 [/POS]
@@ -489,6 +558,9 @@ The string cannot be parsed as an integer.
 [TERM]
 integer
 [/TERM]
+[IPA]
+/ˈɪntɪdʒɚ/
+[/IPA]
 [POS]
 noun
 [/POS]
@@ -510,6 +582,9 @@ Java 基础
 [TERM]
 convert
 [/TERM]
+[IPA]
+/kənˈvɝt/
+[/IPA]
 [POS]
 verb
 [/POS]
@@ -531,6 +606,9 @@ The method tries to convert the text to a number.
 [TERM]
 helper method
 [/TERM]
+[IPA]
+/ˈhɛlpɚ ˈmɛθəd/
+[/IPA]
 [POS]
 noun phrase
 [/POS]
@@ -552,6 +630,9 @@ Java 基础
 [TERM]
 constructor
 [/TERM]
+[IPA]
+/kənˈstrʌktɚ/
+[/IPA]
 [POS]
 noun
 [/POS]
@@ -573,6 +654,9 @@ Java 基础
 [TERM]
 duration
 [/TERM]
+[IPA]
+/dʊˈreɪʃən/
+[/IPA]
 [POS]
 noun
 [/POS]
@@ -594,6 +678,9 @@ A song needs a duration greater than zero.
 [TERM]
 negative value
 [/TERM]
+[IPA]
+/ˈnɛɡətɪv ˈvælju/
+[/IPA]
 [POS]
 noun phrase
 [/POS]
@@ -615,6 +702,9 @@ We prevented negative values from being added to an account.
 [TERM]
 terminate
 [/TERM]
+[IPA]
+/ˈtɝməˌneɪt/
+[/IPA]
 [POS]
 verb
 [/POS]
@@ -636,6 +726,9 @@ The program carries on instead of terminating.
 [TERM]
 logger
 [/TERM]
+[IPA]
+/ˈlɑɡɚ/
+[/IPA]
 [POS]
 noun
 [/POS]
@@ -657,6 +750,9 @@ Java 基础
 [TERM]
 catch-all
 [/TERM]
+[IPA]
+/ˈkætʃˌɔl/
+[/IPA]
 [POS]
 noun / modifier
 [/POS]
@@ -678,6 +774,9 @@ Java 异常
 [TERM]
 specific
 [/TERM]
+[IPA]
+/spəˈsɪfɪk/
+[/IPA]
 [POS]
 adjective
 [/POS]
@@ -699,6 +798,9 @@ We have caught specific exceptions.
 [TERM]
 built-in
 [/TERM]
+[IPA]
+/ˈbɪltˌɪn/
+[/IPA]
 [POS]
 adjective
 [/POS]
@@ -720,6 +822,9 @@ Java 有许多内置异常。
 [TERM]
 custom
 [/TERM]
+[IPA]
+/ˈkʌstəm/
+[/IPA]
 [POS]
 adjective
 [/POS]
@@ -741,6 +846,9 @@ We can create a custom exception.
 [TERM]
 caller
 [/TERM]
+[IPA]
+/ˈkɔlɚ/
+[/IPA]
 [POS]
 noun
 [/POS]
@@ -762,6 +870,9 @@ Java 基础
 [TERM]
 recover
 [/TERM]
+[IPA]
+/rɪˈkʌvɚ/
+[/IPA]
 [POS]
 verb
 [/POS]
@@ -783,6 +894,9 @@ A missing playlist can be a situation from which the user can recover.
 [TERM]
 enforce
 [/TERM]
+[IPA]
+/ɪnˈfɔrs/
+[/IPA]
 [POS]
 verb
 [/POS]
@@ -804,6 +918,9 @@ The program needs to enforce its rules.
 [TERM]
 unexpected
 [/TERM]
+[IPA]
+/ˌʌnɪkˈspɛktɪd/
+[/IPA]
 [POS]
 adjective
 [/POS]
@@ -825,6 +942,9 @@ We need to deal with unexpected input.
 [TERM]
 semicolon
 [/TERM]
+[IPA]
+/ˈsɛmiˌkoʊlən/
+[/IPA]
 [POS]
 noun
 [/POS]
@@ -846,6 +966,9 @@ Java 基础
 [TERM]
 variable
 [/TERM]
+[IPA]
+/ˈvɛriəbəl/
+[/IPA]
 [POS]
 noun
 [/POS]
@@ -867,6 +990,9 @@ Java 基础
 [TERM]
 typo
 [/TERM]
+[IPA]
+/ˈtaɪpoʊ/
+[/IPA]
 [POS]
 noun
 [/POS]
@@ -888,6 +1014,9 @@ Perhaps you made a typo.
 [TERM]
 out of range
 [/TERM]
+[IPA]
+/aʊt əv reɪndʒ/
+[/IPA]
 [POS]
 phrase
 [/POS]
@@ -909,6 +1038,9 @@ The number is outside the playlist's valid range.
 [TERM]
 track down
 [/TERM]
+[IPA]
+/træk daʊn/
+[/IPA]
 [POS]
 phrasal verb
 [/POS]
@@ -930,6 +1062,9 @@ A clear message makes it easier to track down the problem.
 [TERM]
 deal with
 [/TERM]
+[IPA]
+/dil wɪð/
+[/IPA]
 [POS]
 phrasal verb
 [/POS]
@@ -951,6 +1086,9 @@ The code should deal with invalid data.
 [TERM]
 carry on
 [/TERM]
+[IPA]
+/ˈkæri ɑn/
+[/IPA]
 [POS]
 phrasal verb
 [/POS]
@@ -972,6 +1110,9 @@ The program carries on instead of terminating.
 [TERM]
 starting point
 [/TERM]
+[IPA]
+/ˈstɑrtɪŋ pɔɪnt/
+[/IPA]
 [POS]
 noun phrase
 [/POS]
@@ -993,6 +1134,9 @@ Lab Six is your starting point for Lab Seven.
 [TERM]
 submit
 [/TERM]
+[IPA]
+/səbˈmɪt/
+[/IPA]
 [POS]
 verb
 [/POS]
@@ -1014,6 +1158,9 @@ Use whatever you submitted for Lab Six.
 [TERM]
 resubmit
 [/TERM]
+[IPA]
+/ˌrisəbˈmɪt/
+[/IPA]
 [POS]
 verb
 [/POS]
@@ -1035,6 +1182,9 @@ I will give you an opportunity to resubmit.
 [TERM]
 feedback
 [/TERM]
+[IPA]
+/ˈfidˌbæk/
+[/IPA]
 [POS]
 noun
 [/POS]
@@ -1056,6 +1206,9 @@ Everyone should have feedback by the end of the week.
 [TERM]
 continuation
 [/TERM]
+[IPA]
+/kənˌtɪnjuˈeɪʃən/
+[/IPA]
 [POS]
 noun
 [/POS]
@@ -1077,6 +1230,9 @@ It will be a continuation of what you have done.
 [TERM]
 spell out
 [/TERM]
+[IPA]
+/spɛl aʊt/
+[/IPA]
 [POS]
 phrasal verb
 [/POS]
