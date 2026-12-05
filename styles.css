@@ -23,6 +23,7 @@ dialog::backdrop {background:#080e23bd;backdrop-filter:blur(4px);}
 .vocab-auto input[type="checkbox"] {width:18px;min-height:18px;height:18px;padding:0;accent-color:#77e7c2;}
 .vocab-pronunciation {margin:20px auto;text-align:left;max-width:900px;}
 .vocab-pronunciation .score-card {grid-template-columns:repeat(4,minmax(0,1fr));}
+.vocab-card #phoneme-feedback h2 {font-size:1.05rem;margin:16px 0;}
 @media(max-width:600px){.vocab-pronunciation .score-card {grid-template-columns:1fr 1fr;}.vocab-shortcuts {font-size:.65rem;}}
 .vocab-shell {padding-bottom:100px;}
 .listening-options {margin:20px 0;}.listening-options .toolbar {margin-top:0;}.queue-items {padding-left:22px;}.queue-items li {margin:12px 0;display:flex;gap:8px;flex-wrap:wrap;}.queue-title {flex:1;min-width:160px;text-align:left;overflow-wrap:anywhere;}
