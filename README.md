@@ -1,5 +1,14 @@
 # SpeakFlow (Azure Speech)
 
+## Separate listening and reading pages
+
+- `index.html`: full-text listening, word seeking and desktop playback shortcuts.
+- `read.html`: an independent speaking-practice controller and audio player. It loads neither the listening controller nor its playback module. It synthesizes exactly the selected sentence, so there is no timed paragraph truncation and no next-sentence audio leakage. It never advances automatically after an example finishes.
+- Both pages share browser settings and the reading library, but maintain independent practice positions.
+- Line-aware segmentation preserves title/Topic boundaries; the reading page excludes those metadata lines from its sentence list. Azure word timing drives example highlighting; HTTPS fallback highlights the whole sentence and explicitly reports that word timing is unavailable. Live recognition highlighting is approximate; final assessment marks weak words.
+
+These page-specific instructions supersede the earlier combined-player instructions below.
+
 ## Desktop practice controls
 
 Space toggles playback, Up/Down play the previous/next paragraph, and Left/Right move between sentences (crossing paragraph boundaries). Shortcuts do not intercept text inputs, open dialogs, or microphone recording. Settings are available through the gear button; the article button opens the text library.

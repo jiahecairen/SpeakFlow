@@ -10,7 +10,7 @@
     <main class="app-shell">
       <header>
         <p class="eyebrow">AZURE SPEECH · LISTENING PRACTICE</p>
-        <h1>SpeakFlow</h1>
+        <h1>SpeakFlow · 听力</h1><nav class="mode-nav"><a aria-current="page" href="index.html">听力</a><a href="read.html">跟读与评分</a></nav>
         <p class="subtitle">Natural Azure voices, adjustable speed, and word-by-word tracking.</p>
       </header>
       <nav class="toolbar" aria-label="工具"><button id="open-library">我的文本库 · 选择文章</button><button id="open-settings" aria-label="设置" title="设置">⚙ 设置</button></nav>
@@ -68,29 +68,7 @@
         <label class="upload">Choose a TXT file<input id="file-picker" type="file" accept="text/plain,.txt" /></label>
       </section>
 
-      <section class="assessment" aria-labelledby="assessment-title">
-        <p id="playback-message" class="hint" role="status">网页版需要在此网址单独保存 Azure key 和 region。</p>
-        <div class="section-heading">
-          <div>
-            <h2 id="assessment-title">Read aloud and receive feedback</h2>
-            <p>Read the first sentence shown in the recording prompt, then pause for your score.</p>
-          </div>
-          <button id="record-score" class="record" type="button">Record &amp; score</button>
-        </div>
-        <div id="score-card" class="score-card" hidden aria-live="polite">
-          <div><span>Overall</span><strong id="score-overall">—</strong></div>
-          <div><span>Accuracy</span><strong id="score-accuracy">—</strong></div>
-          <div><span>Fluency</span><strong id="score-fluency">—</strong></div>
-          <div><span>Completeness</span><strong id="score-completeness">—</strong></div>
-          <div><span>Prosody</span><strong id="score-prosody">—</strong></div>
-        </div>
-        <label class="sentence-select">跟读句子<select id="practice-sentence"></select></label>
-        <p id="practice-reference" class="practice-reference"></p>
-        <div class="controls"><button id="listen-sentence">听这句示范</button><button id="previous-sentence">上一句</button><button id="next-sentence">下一句</button></div>
-        <div id="word-feedback" class="word-feedback" aria-live="polite"></div>
-        <p id="assessment-message" class="hint">Use the same Azure key and region above. Your recording is sent to Azure only for this assessment.</p>
-      </section>
-
+      <p id="playback-message" class="hint" role="status"></p>
       <section class="progress-card" aria-label="Listening progress">
         <div class="progress-copy"><span id="progress-label">Paragraph 1 of 1</span><span id="time-label">Ready</span></div>
         <input id="paragraph-seek" type="range" min="0" max="0" value="0" aria-label="Jump to paragraph" />
@@ -101,9 +79,10 @@
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/microsoft-cognitiveservices-speech-sdk@1.46.0/distrib/browser/microsoft.cognitiveservices.speech.sdk.bundle-min.js"></script>
-    <script src="app.js?v=practice-1"></script>
+    <script src="app.js?v=split-1"></script>
     <script src="playback.js?v=connection-1"></script>
-    <script src="practice.js?v=practice-2"></script>
+    <script src="sentences.js?v=split-1"></script>
+    <script src="listening.js?v=split-1"></script>
     <script src="library.js"></script>
   </body>
 </html>

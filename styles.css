@@ -11,6 +11,8 @@ dialog::backdrop {background:#080e23bd;backdrop-filter:blur(4px);}
 .word-feedback {display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;}
 .feedback-word {padding:6px 10px;background:#194e46;border-radius:8px;}
 .feedback-word.weak {background:#713349;color:#ffe0e8;}
+.mode-nav {display:flex;gap:12px;margin:18px 0;}.mode-nav a {color:#b9ffe5;padding:10px 18px;border:1px solid #405687;border-radius:12px;text-decoration:none;}.mode-nav a[aria-current] {background:#294b64;border-color:#77e7c2;}
+.practice-word {border-radius:4px;}.practice-word.spoken {background:#ffce76;color:#251807;}.practice-word.needs-practice {background:#713349;color:#ffe0e8;}.sentence-playing {box-shadow:inset 3px 0 #77e7c2;padding-left:12px;}
 .library { margin-top: 20px; }
 .library-edit { display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap: 14px; margin-top: 16px; }
 .library .section-heading select { max-width: 180px; }

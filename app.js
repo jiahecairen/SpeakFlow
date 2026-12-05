@@ -67,7 +67,7 @@ function updateReader() {
 }
 
 function clearHighlight() { el.reader.querySelectorAll(".spoken").forEach(node => node.classList.remove("spoken")); state.activeWord = null; }
-function clearAssessment() { el.reader.querySelectorAll(".needs-practice").forEach(node => node.classList.remove("needs-practice")); el.scoreCard.hidden = true; }
+function clearAssessment() { el.reader.querySelectorAll(".needs-practice").forEach(node => node.classList.remove("needs-practice")); if(el.scoreCard) el.scoreCard.hidden = true; }
 function highlightAt(offset) {
   const words = wordsOf(state.paragraphs[state.current]);
   const index = words.findIndex(word => offset >= word.offset && offset < word.offset + word.length);
@@ -89,120 +89,13 @@ function closeSpeech() {
   el.play.textContent = "Play";
 }
 
-function setAssessmentMessage(message) { el.assessmentMessage.textContent = message; }
-function score(value) { return Number.isFinite(value) ? `${Math.round(value)}/100` : "—"; }
-function showAssessment(result) {
-  const assessment = SpeechSDK.PronunciationAssessmentResult.fromResult(result);
-  el.overall.textContent = score(assessment.pronunciationScore);
-  el.accuracy.textContent = score(assessment.accuracyScore);
-  el.fluency.textContent = score(assessment.fluencyScore);
-  el.completeness.textContent = score(assessment.completenessScore);
-  el.prosody.textContent = score(assessment.prosodyScore);
-  el.scoreCard.hidden = false;
-  const spans = el.reader.children[state.current]?.querySelectorAll(".word") || [];
-  const raw = JSON.parse(result.properties.getProperty(SpeechSDK.PropertyId.SpeechServiceResponse_JsonResult));
-  let cursor = 0;
-  const words = wordsOf(state.paragraphs[state.current]);
-  for (const word of raw.NBest?.[0]?.Words || []) {
-    const pa = word.PronunciationAssessment || {};
-    if (pa.ErrorType === 'Insertion') continue;
-    const index = words.findIndex((w, i) => i >= cursor && w.text.toLowerCase() === word.Word.toLowerCase());
-    if (index >= 0) { cursor = index + 1; spans[index].title = `${pa.AccuracyScore ?? '—'}/100 · ${pa.ErrorType || 'None'}`; if (pa.AccuracyScore < 75 || ['Omission','Mispronunciation'].includes(pa.ErrorType)) spans[index].classList.add('needs-practice'); }
-  }
-  setAssessmentMessage(`Recognised: “${result.text || "No speech recognised"}”. Pink words are worth practising.`);
-}
-
-function stopAssessment() {
-  ++assessmentGeneration;
-  const recognizer = state.recognizer; state.recognizer = null;
-  if (recognizer) { try { recognizer.close(); } catch {} }
-  state.recording = false; el.record.textContent = "Record & score"; el.record.classList.remove("recording");
-}
-
-function startAssessment() {
-  const key = el.key.value.trim(); const region = el.region.value.trim();
-  if (!key || !region) { setAssessmentMessage("Add your Azure Speech key and region before recording."); setStatus("Add your Azure key and region", "error"); return; }
-  if (!window.SpeechSDK) { setAssessmentMessage("Azure Speech library did not load."); return; }
-  closeSpeech(); clearHighlight(); clearAssessment();
-  try {
-    const config = SpeechSDK.SpeechConfig.fromSubscription(key, region);
-    config.speechRecognitionLanguage = "en-US";
-    const audioConfig = SpeechSDK.AudioConfig.fromDefaultMicrophoneInput();
-    state.recognizer = new SpeechSDK.SpeechRecognizer(config, audioConfig);
-    const reference = state.paragraphs[state.current].match(/[^.!?]+[.!?]?/)?.[0].trim() || state.paragraphs[state.current];
-    const assessmentConfig = new SpeechSDK.PronunciationAssessmentConfig(
-      reference, SpeechSDK.PronunciationAssessmentGradingSystem.HundredMark,
-      SpeechSDK.PronunciationAssessmentGranularity.Word, true
-    );
-    // Baseline assessment only; leave optional prosody add-on disabled.
-    assessmentConfig.applyTo(state.recognizer);
-    const generation = assessmentGeneration;
-    state.recognizer.recognizeOnceAsync(result => {
-      if (generation !== assessmentGeneration) return;
-      try {
-      if (result.reason === SpeechSDK.ResultReason.RecognizedSpeech) showAssessment(result);
-      else if (result.reason === SpeechSDK.ResultReason.Canceled) {
-        const details = SpeechSDK.CancellationDetails.fromResult(result);
-        setAssessmentMessage(`Assessment error: ${details.errorDetails || details.reason}`);
-      } else {
-        setAssessmentMessage("No speech was recognised. Check your microphone and try reading the paragraph again.");
-      }
-      } catch (error) { setAssessmentMessage(`Assessment error: ${error.message}`); }
-      finally { stopAssessment(); }
-    }, error => { if (generation !== assessmentGeneration) return; setAssessmentMessage(`Assessment error: ${error}`); stopAssessment(); });
-    state.recording = true; el.record.textContent = "Cancel recording"; el.record.classList.add("recording");
-    setAssessmentMessage(`Read this sentence, then pause: “${reference}” · Audio is sent to Azure. Prosody add-on is disabled.`);
-  } catch (error) { setAssessmentMessage(error.message || "Could not start recording."); stopAssessment(); }
-}
+function stopAssessment() {}
 
 function ssml(text) {
   const escaped = text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
   const percent = Math.round((Number(el.rate.value) - 1) * 100);
   const rate = percent >= 0 ? `+${percent}%` : `${percent}%`;
   return `<speak version="1.0" xml:lang="en-US" xmlns="http://www.w3.org/2001/10/synthesis"><voice name="${el.voice.value}"><prosody rate="${rate}">${escaped}</prosody></voice></speak>`;
-}
-
-function legacyStartCurrent() {
-  const key = el.key.value.trim(); const region = el.region.value.trim();
-  if (!key || !region) { setStatus("Add your Azure key and region", "error"); return; }
-  if (!window.SpeechSDK) { setStatus("Azure Speech library did not load", "error"); return; }
-  stopAssessment(); closeSpeech(); clearHighlight();
-  const generation = playbackGeneration;
-  try {
-    const config = SpeechSDK.SpeechConfig.fromSubscription(key, region);
-    config.speechSynthesisVoiceName = el.voice.value;
-    config.speechSynthesisOutputFormat = SpeechSDK.SpeechSynthesisOutputFormat.Audio24Khz48KBitRateMonoMp3;
-    state.destination = new SpeechSDK.SpeakerAudioDestination();
-    const audioConfig = SpeechSDK.AudioConfig.fromSpeakerOutput(state.destination);
-    state.synthesizer = new SpeechSDK.SpeechSynthesizer(config, audioConfig);
-    const boundaries = []; let wordCursor = 0;
-    const words = wordsOf(state.paragraphs[state.current]);
-    state.synthesizer.wordBoundary = (_, event) => {
-      if (generation !== playbackGeneration || !event.text) return;
-      const index = words.findIndex((w, i) => i >= wordCursor && w.text.toLowerCase() === event.text.toLowerCase());
-      if (index >= 0) { boundaries.push({time: event.audioOffset / 10000000, offset: words[index].offset}); wordCursor = index + 1; }
-    };
-    boundaryTimer = setInterval(() => {
-      if (generation !== playbackGeneration || state.paused || !state.destination) return;
-      const time = state.destination.currentTime;
-      let current;
-      for (const boundary of boundaries) { if (boundary.time > time) break; current = boundary; }
-      if (current) highlightAt(current.offset);
-      el.time.textContent = `${Number(time || 0).toFixed(1)}s`;
-    }, 100);
-    state.destination.onAudioEnd = () => {
-      if (generation !== playbackGeneration) return;
-      closeSpeech();
-      if (state.current < state.paragraphs.length - 1) { state.current += 1; updateReader(); startCurrent(); }
-      else { setStatus("Finished", "connected"); el.time.textContent = "Finished"; }
-    };
-    state.synthesizer.SynthesisCanceled = (_, event) => { if (generation !== playbackGeneration) return; closeSpeech(); setStatus(`Speech error: ${event.result?.errorDetails || "cancelled"}`, "error"); };
-    state.playing = true; el.play.textContent = "Pause"; setStatus("Speaking", "connected"); el.time.textContent = `Speed ${el.rate.value}×`;
-    state.synthesizer.speakSsmlAsync(ssml(state.paragraphs[state.current]), result => {
-      if (generation !== playbackGeneration) return;
-      if (result.reason !== SpeechSDK.ResultReason.SynthesizingAudioCompleted) { closeSpeech(); setStatus(result.errorDetails || 'Synthesis failed', 'error'); }
-    }, error => { if (generation !== playbackGeneration) return; closeSpeech(); setStatus(error, "error"); });
-  } catch (error) { closeSpeech(); setStatus(error.message || "Could not start Azure Speech", "error"); }
 }
 
 function togglePlay() {
@@ -218,9 +111,9 @@ el.next.addEventListener("click", () => jumpTo(state.current + 1, state.playing)
 el.restart.addEventListener("click", () => jumpTo(state.current, true));
 el.seek.addEventListener("change", () => jumpTo(Number(el.seek.value), false));
 el.rate.addEventListener("input", () => { el.rateLabel.textContent = `${Number(el.rate.value).toFixed(2)}×`; });
-el.record.addEventListener("click", () => { if (state.recording) stopAssessment(); else startAssessment(); });
 
 window.addEventListener("beforeunload", () => { closeSpeech(); stopAssessment(); });
+window.addEventListener('pagehide', closeSpeech);
 
 const SETTINGS_KEY = 'speakflow.settings';
 try {
