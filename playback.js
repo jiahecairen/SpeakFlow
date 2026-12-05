@@ -82,6 +82,8 @@ async function startCurrent(word=0) {
     state.destination={pause:()=>audio.pause(),resume:()=>{audio.play().catch(()=>{state.paused=true;el.play.textContent='Resume';});},close:()=>{},get currentTime(){return audio.currentTime;}};
     audio.ontimeupdate=()=>{
       if(generation!==playbackGeneration)return;
+      const end=entry.boundaries.find(b=>b.index===state.practiceEndWord);
+      if(end&&audio.currentTime>=end.time){audio.pause();state.paused=true;state.practiceEndWord=null;el.play.textContent='Resume';setStatus('Sentence finished','connected');return;}
       let active;for(const b of entry.boundaries){if(b.time>audio.currentTime)break;active=b;}
       if(active)highlightAt(wordsOf(state.paragraphs[paragraph])[active.index].offset);
       el.time.textContent=`${audio.currentTime.toFixed(1)}s / ${Number.isFinite(audio.duration)?audio.duration.toFixed(1):'…'}s`;
@@ -92,7 +94,7 @@ async function startCurrent(word=0) {
   }catch(error){if(generation===playbackGeneration){closeSpeech();setStatus(error.message,'error');}}
 }
 const originalCloseSpeech=closeSpeech;
-closeSpeech=function(){pendingParagraphKey=null;state.loadingAudio=false;originalCloseSpeech();};
+closeSpeech=function(){pendingParagraphKey=null;state.loadingAudio=false;state.practiceEndWord=null;originalCloseSpeech();};
 // The existing listener invokes togglePlay; handle cancellation during synthesis too.
 const originalTogglePlay=togglePlay;
 el.play.removeEventListener('click',togglePlay);

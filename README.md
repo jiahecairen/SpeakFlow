@@ -1,5 +1,11 @@
 # SpeakFlow (Azure Speech)
 
+## Desktop practice controls
+
+Space toggles playback, Up/Down play the previous/next paragraph, and Left/Right move between sentences (crossing paragraph boundaries). Shortcuts do not intercept text inputs, open dialogs, or microphone recording. Settings are available through the gear button; the article button opens the text library.
+
+The reading feedback area offers a sentence selector, example listening and Azure microphone assessment. Read the selected sentence, then pause for automatic scoring. Cancel recording with the same button. Recognition times out after 30 seconds; each assessment uses US English and returns overall, accuracy, fluency, completeness, and per-word feedback. Hover a word result for phoneme scores when available. Prosody is not enabled. Microphone and paid-service results require the user's Azure connection and permission; local UI checks cannot validate real pronunciation quality.
+
 ## Click a word to listen
 
 Click any word (or focus it and press Enter/Space) to start playback there. The first request synthesizes the full paragraph and obtains Azure word timestamps; subsequent clicks seek the cached audio. Up to twelve paragraph recordings are cached in memory. Changing voice, speed, or region generates separate audio. Cache is cleared on page reload; neither audio nor credentials are published to GitHub. Timing is available for words returned by Azure; if a word has no timing, choose a neighbouring word.

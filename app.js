@@ -21,6 +21,8 @@ function setStatus(message, type = "") {
   if (visible) { visible.textContent = message; visible.className = `hint ${type}`; }
   if (message === 'Add your Azure key and region') {
     document.querySelector('details.settings').open = true;
+    const dialog = document.getElementById('settings-dialog');
+    if (dialog && !dialog.open) dialog.showModal();
     if (visible) visible.textContent = '请在此网页的设置中填写并保存 Azure key 和 region。本地版的设置不会自动同步到网页版。';
     el.key.focus();
   }
@@ -42,7 +44,7 @@ function render() {
       span.tabIndex = 0; span.setAttribute('role', 'button');
       span.setAttribute('aria-label', `Play from ${word.text}`);
       span.addEventListener('click', event => { event.stopPropagation(); playFromWord(paragraphIndex, wordIndex); });
-      span.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') {event.preventDefault(); event.stopPropagation(); playFromWord(paragraphIndex, wordIndex);} });
+      span.addEventListener('keydown', event => { if (event.key === 'Enter') {event.preventDefault(); event.stopPropagation(); playFromWord(paragraphIndex, wordIndex);} });
       p.append(span); cursor = word.offset + word.length;
     });
     p.append(document.createTextNode(paragraph.slice(cursor)));
@@ -54,6 +56,7 @@ function render() {
 }
 
 function updateReader() {
+  if (typeof updatePractice === 'function') updatePractice();
   if (typeof saveLibraryProgress === 'function') saveLibraryProgress(state.current);
   try { localStorage.setItem('speakflow.position', JSON.stringify({text: state.paragraphs[0], index: state.current})); } catch {}
   [...el.reader.children].forEach((p, i) => p.classList.toggle("active", i === state.current));

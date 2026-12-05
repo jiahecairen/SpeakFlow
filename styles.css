@@ -2,6 +2,15 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 summary { cursor: pointer; margin-bottom: 16px; font-weight: 700; }
+.toolbar {display:flex;justify-content:space-between;gap:12px;margin:20px 0;}
+dialog {width:min(900px,calc(100% - 24px));max-height:85dvh;overflow:auto;border:1px solid #405687;border-radius:20px;background:#101935;color:#f4f6ff;padding:20px;}
+dialog::backdrop {background:#080e23bd;backdrop-filter:blur(4px);}
+.dialog-close {display:block;margin-left:auto;margin-bottom:12px;}
+.practice-reference {font-family:Georgia,serif;font-size:1.3rem!important;line-height:1.65!important;margin-top:12px!important;color:#fff!important;}
+.sentence-select {margin-top:20px;}
+.word-feedback {display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;}
+.feedback-word {padding:6px 10px;background:#194e46;border-radius:8px;}
+.feedback-word.weak {background:#713349;color:#ffe0e8;}
 .library { margin-top: 20px; }
 .library-edit { display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap: 14px; margin-top: 16px; }
 .library .section-heading select { max-width: 180px; }
