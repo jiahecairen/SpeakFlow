@@ -1,5 +1,13 @@
 # SpeakFlow (Azure Speech)
 
+## Reading shortcuts, phonemes and dictionary
+
+On the reading page: Space plays/pauses the example; Left/Up and Right/Down select the previous/next sentence without autoplay; R starts/cancels microphone assessment; Escape stops. Shortcuts do not intercept typing, composition or modal dialogs. During recording only R/Escape are enabled.
+
+Assessment requests IPA phoneme details, displays individual phoneme accuracy on a 0–100 scale and averages the observed vowels in the sentence. These percentages are accuracy scores rather than statistical probabilities. Missing phoneme results are explicitly reported rather than inferred from word scores.
+
+Click a sentence word to hear it and view English/Chinese meanings. Programming terms have built-in definitions. Other lookups send only the clicked word to Free Dictionary API and MyMemory; Chinese results are machine translation. Azure is used for word pronunciation when configured; otherwise the device's English voice is used. Services may be unavailable or rate-limited.
+
 ## Separate listening and reading pages
 
 - `index.html`: full-text listening, word seeking and desktop playback shortcuts.
