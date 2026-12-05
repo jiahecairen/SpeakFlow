@@ -9,12 +9,26 @@ function vocabMessage(text){v('vocab-status').textContent=text;}
 function saveVocabProgress(next){localStorage.setItem(progressKey,JSON.stringify(next));vocabState.progress=next;}
 function vocabStats(){const cards=vocabState.cards,now=Date.now();v('vocab-total').textContent=cards.length;v('vocab-new').textContent=cards.filter(c=>!getVocabularyProgress(vocabState.progress,c.id)).length;v('vocab-due').textContent=cards.filter(c=>getVocabularyProgress(vocabState.progress,c.id)?.due<=now).length;v('vocab-learned').textContent=cards.filter(c=>getVocabularyProgress(vocabState.progress,c.id)).length;}
 function stopVocabAudio(){vocabState.audioGeneration++;if(vocabState.audio){vocabState.audio.pause();vocabState.audio.src='';vocabState.audio=null;}if(vocabState.audioUrl)URL.revokeObjectURL(vocabState.audioUrl);vocabState.audioUrl=null;window.speechSynthesis?.cancel();v('vocab-audio').textContent='听发音';}
+function setVocabPractice(active){
+  for(const section of document.querySelectorAll('[data-vocab-home]'))section.hidden=active;
+  v('vocab-session-nav').hidden=!active;v('vocab-shortcuts').hidden=!active;
+  v('vocab-main').classList.toggle('is-practicing',active);
+  window.scrollTo({top:0,behavior:'instant'});
+  if(!active)v('vocab-start').focus({preventScroll:true});
+}
+function leaveVocabPractice(){
+  if(typeof resetVocabAssessment==='function')resetVocabAssessment();
+  stopVocabAudio();const done=vocabState.done;vocabState.queue=[];vocabState.selectedGrade=null;vocabState.revealed=false;
+  v('vocab-card').hidden=true;setVocabPractice(false);vocabStats();
+  vocabMessage(done?`已返回词库，本轮已提交 ${done} 次，学习记录已保存。`:'已返回词库，可以重新选择练习。');
+}
+v('vocab-back').onclick=leaveVocabPractice;
 function showVocabCard(){
   if(typeof resetVocabAssessment==='function')resetVocabAssessment();
   stopVocabAudio();vocabState.revealed=false;v('vocab-answer').classList.add('is-concealed');v('vocab-answer').setAttribute('aria-expanded','false');v('vocab-answer-content').hidden=true;v('vocab-answer-prompt').hidden=false;
   vocabState.selectedGrade=null;v('vocab-grades').hidden=true;paintVocabSelection();
   const card=vocabState.queue[0];v('vocab-card').hidden=!card;
-  if(!card){vocabMessage(vocabState.done?'本轮完成！记忆进度已保存。可切换练习方式继续。':'当前没有符合条件的词。可以选择新词或全部词汇自由练习。');return;}
+  if(!card){setVocabPractice(false);vocabMessage(vocabState.done?'本轮完成！记忆进度已保存。可切换练习方式继续。':'当前没有符合条件的词。可以选择新词或全部词汇自由练习。');return;}
   v('vocab-position').textContent=`本轮已练 ${vocabState.done} 次 · 剩余 ${vocabState.queue.length} 张`;
   v('vocab-progress').max=vocabState.done+vocabState.queue.length;v('vocab-progress').value=vocabState.done;
   v('vocab-term').textContent=card.term;v('vocab-pos').textContent=({noun:'n. · 名词',verb:'v. · 动词',adjective:'adj. · 形容词','noun / modifier':'n. / 修饰语','noun phrase':'名词短语','phrasal verb':'短语动词',phrase:'短语','technical phrase':'专业术语'})[card.pos]||card.pos||'词性未标注';v('vocab-card-category').textContent=card.category;
@@ -41,7 +55,7 @@ function gradeVocab(grade){
   try{saveVocabProgress(next);}catch{vocabMessage('浏览器无法保存进度，请先导出备份；本卡尚未跳过。');return;}
   vocabState.queue.shift();if(grade===1)vocabState.queue.push(card);vocabState.done++;vocabStats();showVocabCard();
 }
-v('vocab-start').onclick=()=>{const limit=v('vocab-limit').value;vocabState.queue=vocabularyQueue(vocabState.cards,vocabState.progress,v('vocab-mode').value,v('vocab-category').value).slice(0,limit==='all'?undefined:Number(limit));vocabState.done=0;showVocabCard();};
+v('vocab-start').onclick=()=>{const limit=v('vocab-limit').value;vocabState.queue=vocabularyQueue(vocabState.cards,vocabState.progress,v('vocab-mode').value,v('vocab-category').value).slice(0,limit==='all'?undefined:Number(limit));vocabState.done=0;if(vocabState.queue.length)setVocabPractice(true);showVocabCard();if(vocabState.queue.length)v('vocab-card').focus({preventScroll:true});};
 v('vocab-answer').onclick=()=>{if(!vocabState.revealed)chooseVocabGrade();};
 v('vocab-answer').onkeydown=e=>{if(e.repeat)return;if(e.code==='Enter'||e.code==='Space'){e.preventDefault();e.stopPropagation();chooseVocabGrade();}};
 for(const button of document.querySelectorAll('[data-grade]'))button.onclick=()=>chooseVocabGrade(Number(button.dataset.grade));
