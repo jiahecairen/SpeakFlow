@@ -15,7 +15,16 @@ const el = {
   completeness: document.querySelector("#score-completeness"), prosody: document.querySelector("#score-prosody")
 };
 
-function setStatus(message, type = "") { el.status.textContent = message; el.status.className = `status ${type}`; }
+function setStatus(message, type = "") {
+  el.status.textContent = message; el.status.className = `status ${type}`;
+  const visible = document.getElementById('playback-message');
+  if (visible) { visible.textContent = message; visible.className = `hint ${type}`; }
+  if (message === 'Add your Azure key and region') {
+    document.querySelector('details.settings').open = true;
+    if (visible) visible.textContent = '请在此网页的设置中填写并保存 Azure key 和 region。本地版的设置不会自动同步到网页版。';
+    el.key.focus();
+  }
+}
 function splitParagraphs(text) { return text.replace(/\r/g, "").split(/\n\s*\n/).map(p => p.trim()).filter(Boolean); }
 function wordsOf(text) { return [...text.matchAll(/[A-Za-z]+(?:['’][A-Za-z]+)?|\d+(?:\.\d+)?/g)].map(match => ({ text: match[0], offset: match.index, length: match[0].length })); }
 
