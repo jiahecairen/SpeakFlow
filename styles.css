@@ -36,6 +36,7 @@ h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.45rem); letter-spacing: -.045em; }
 .section-heading, .progress-copy, .controls { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
 h2 { font-size: 1.05rem; margin: 0; }
 .status { padding: 6px 10px; border-radius: 999px; background: #27395e; color: #c6cee9; font-size: .78rem; }
+.status { overflow-wrap:anywhere; white-space:normal; min-width:0; max-width:100%; }
 .status.connected { background: #14624e; color: #b9ffe5; }
 .status.error { background: #7a3149; color: #ffcfda; }
 .credential-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }

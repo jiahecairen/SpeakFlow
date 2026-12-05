@@ -22,6 +22,7 @@ function getParagraphAudio(index, key) {
   if(speechCache.has(key)) return Promise.resolve(speechCache.get(key));
   if(pendingSpeech.has(key)) return pendingSpeech.get(key);
   const text=state.paragraphs[index], markup=ssml(text), voice=el.voice.value;
+  const connection={key:el.key.value.trim(),region:el.region.value.trim().toLowerCase()};
   const promise=new Promise((resolve,reject)=>{
     let synth;
     try {
@@ -41,12 +42,17 @@ function getParagraphAudio(index, key) {
         resolve(entry);
       },error=>{synth.close();reject(Error(String(error)));});
     }catch(error){try{synth?.close();}catch{}reject(error);}
+  }).catch(async error=>{
+    if(!/1006|unable to contact|websocket|connection/i.test(error.message))throw error;
+    setStatus('实时连接中断，正在尝试 HTTPS 备用朗读…');
+    const blob=await restSpeech(markup,connection);
+    const entry={blob,boundaries:[],mode:'rest'};speechCache.set(key,entry);return entry;
   }).finally(()=>pendingSpeech.delete(key));
   pendingSpeech.set(key,promise);return promise;
 }
 function playFromWord(paragraph,word) {
   const key=paragraphAudioKey(paragraph);
-  if(state.current===paragraph && state.audio && state.playbackKey===key){seekWord(word);return;}
+  if(state.current===paragraph && state.audio && state.playbackKey===key && state.audioMode!=='rest'){seekWord(word);return;}
   if(pendingParagraphKey===key){pendingWord=word;highlightAt(wordsOf(state.paragraphs[paragraph])[word].offset);return;}
   stopAssessment();closeSpeech();clearHighlight();clearAssessment();
   state.current=paragraph;updateReader();startCurrent(word);
@@ -73,9 +79,17 @@ async function startCurrent(word=0) {
   pendingWord=word;pendingParagraphKey=key;state.loadingAudio=true;
   el.play.textContent='Cancel';setStatus('Generating paragraph audio…');
   try{
-    const entry=await getParagraphAudio(paragraph,key);
+    let entry=await getParagraphAudio(paragraph,key);
     if(generation!==playbackGeneration)return;
     const target=pendingWord;pendingParagraphKey=null;state.loadingAudio=false;
+    state.audioMode=entry.mode;
+    if(entry.mode==='rest'&&target>0){
+      state.loadingAudio=true;el.play.textContent='Cancel';
+      const suffix=state.paragraphs[paragraph].slice(wordsOf(state.paragraphs[paragraph])[target].offset);
+      entry={...entry,blob:await restSpeech(ssml(suffix),{key:el.key.value.trim(),region:el.region.value.trim().toLowerCase()})};
+      if(generation!==playbackGeneration)return;
+      state.loadingAudio=false;
+    }
     const audio=new Audio();state.audio=audio;state.audioUrl=URL.createObjectURL(entry.blob);
     state.playbackKey=key;state.audioBoundaries=entry.boundaries;audio.src=state.audioUrl;
     // Keep existing pause/resume controls compatible with native audio playback.
@@ -90,7 +104,12 @@ async function startCurrent(word=0) {
     };
     audio.onerror=()=>{if(generation===playbackGeneration){closeSpeech();setStatus('Audio playback failed. Please try again.','error');}};
     audio.onended=()=>{if(generation!==playbackGeneration)return;closeSpeech();if(state.current+1<state.paragraphs.length){state.current++;updateReader();startCurrent();}else setStatus('Finished','connected');};
-    seekWord(target);
+    if(entry.mode==='rest'){
+      setStatus('HTTPS 备用朗读：逐词时间同步暂不可用；点击单词仍可从该词重新生成播放。');
+      highlightAt(wordsOf(state.paragraphs[paragraph])[target]?.offset||0);
+      state.playing=true;
+      audio.play().then(()=>{if(state.audio===audio)el.play.textContent='Pause';}).catch(()=>{if(state.audio===audio){state.paused=true;el.play.textContent='Resume';setStatus('请点击 Resume 开始播放。');}});
+    }else seekWord(target);
   }catch(error){if(generation===playbackGeneration){closeSpeech();setStatus(error.message,'error');}}
 }
 const originalCloseSpeech=closeSpeech;
@@ -99,3 +118,26 @@ closeSpeech=function(){pendingParagraphKey=null;state.loadingAudio=false;state.p
 const originalTogglePlay=togglePlay;
 el.play.removeEventListener('click',togglePlay);
 el.play.addEventListener('click',()=>{if(state.loadingAudio){closeSpeech();setStatus('Cancelled');}else originalTogglePlay();});
+
+async function restSpeech(markup,connection){
+  if(!/^[a-z0-9]+$/.test(connection.region))throw Error('Region 格式不正确，请填写 italynorth 这样的地区代码。');
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),25000);
+  try{
+    const response=await fetch(`https://${connection.region}.tts.speech.microsoft.com/cognitiveservices/v1`,{method:'POST',signal:controller.signal,headers:{'Ocp-Apim-Subscription-Key':connection.key,'Content-Type':'application/ssml+xml','X-Microsoft-OutputFormat':'audio-24khz-48kbitrate-mono-mp3'},body:markup});
+    if(!response.ok)throw Error(azureHttpError(response.status));
+    return await response.blob();
+  }catch(error){if(error.name==='AbortError')throw Error('Azure HTTPS 请求超时，请检查网络或代理后重试。');if(error instanceof TypeError)throw Error('浏览器无法访问 Azure HTTPS 服务，请检查网络、代理或内容拦截扩展。');throw error;}finally{clearTimeout(timer);}
+}
+function azureHttpError(status){return ({401:'Azure 认证失败（401）：请核对密钥是否属于当前 region 的 Speech 资源。',403:'Azure 拒绝访问（403）：请检查资源状态、网络访问限制和订阅。',429:'Azure 请求过多或额度不足（429）：请稍后重试，并查看资源用量。',400:'Azure 无法处理请求（400）：请检查所选语音和文本。'})[status]||`Azure 服务返回 HTTP ${status}，请稍后重试。`;}
+document.getElementById('test-connection').onclick=async()=>{
+  const button=document.getElementById('test-connection');button.disabled=true;
+  const region=el.region.value.trim().toLowerCase(),key=el.key.value.trim();
+  try{
+    if(!key||!/^[a-z0-9]+$/.test(region))throw Error('请先填写正确的 key 和 region。');
+    setStatus('正在检测 Azure HTTPS 认证…');
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
+    let response;try{response=await fetch(`https://${region}.tts.speech.microsoft.com/cognitiveservices/voices/list`,{signal:controller.signal,headers:{'Ocp-Apim-Subscription-Key':key}});}finally{clearTimeout(timer);}
+    if(!response.ok)throw Error(azureHttpError(response.status));
+    setStatus('Azure HTTPS 认证成功。若实时连接失败，将自动使用备用朗读。','connected');
+  }catch(error){setStatus(error.name==='AbortError'?'连接检测超时，请检查网络。':error.message,'error');}finally{button.disabled=false;}
+};
